@@ -1,0 +1,114 @@
+/*
+ * Tokens de diseño de DIV · Digital Partners.
+ * Todos los colores de la web salen de aquí. La paleta es la de la maqueta v5
+ * (berenjena, terracota, mango, magenta y lila). Los pares texto/fondo se
+ * comprueban en src/lib/ui/tokens.test.ts (WCAG AA, en los dos temas).
+ * Los colores opacos van en #rrggbb para que el test pueda leerlos.
+ */
+
+/* Tema oscuro (base) */
+:root {
+  color-scheme: dark;
+
+  --bg: #1a0a15;
+  --text: #fbf3f8;
+  --text-secondary: #d3bfcc;
+
+  --accent: #ffb000;
+  --accent-from: #ffb000;
+  --accent-to: #f05a35;
+  --on-accent: #221c24;
+
+  --brand-from: #67204d;
+  --brand-to: #3d102c;
+  --on-brand: #ffffff;
+
+  --tone-a: #f05a35;
+  --tone-b: #ffb000;
+  --tone-c: #e83e83;
+  --info: #ffc2dd;
+
+  --surface: rgb(255 255 255 / 0.07);
+  --surface-solid: #2a1522;
+  --line: rgb(255 255 255 / 0.16);
+  --control: rgb(255 255 255 / 0.08);
+  --hover: rgb(255 255 255 / 0.14);
+
+  --glass-border: rgb(255 255 255 / 0.42);
+  --glass-edge: rgb(255 255 255 / 0.06);
+  --glass-sheen: rgb(255 255 255 / 0.16);
+  --glass-shadow: 0 18px 50px -14px rgb(0 0 0 / 0.6);
+  --glass-glow: 0 0 70px rgb(255 176 0 / 0.1);
+  --glass-rim-high: rgb(255 255 255 / 0.22);
+  --glass-rim-low: rgb(0 0 0 / 0.28);
+  --glass-gloss: rgb(255 255 255 / 0.05);
+
+  --blob-1: #67204d;
+  --blob-2: #f05a35;
+  --blob-3: #ffb000;
+  --blob-opacity: 0.4;
+
+  /* Franjas de color de las secciones (Proceso y Nosotras) */
+  --band-a: #2a1224;
+  --band-b: #2f1d12;
+
+  --radius-card: 28px;
+  --radius-control: 14px;
+  --spacing-touch: 2.75rem;
+}
+
+/* Tema claro */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --text: #221c24;
+  --text-secondary: #4f4854;
+
+  /* Terracota oscuro: legible como texto sobre blanco y sobre las franjas */
+  --accent: #a82f15;
+  --accent-from: #ffb000;
+  --accent-to: #f05a35;
+  --on-accent: #221c24;
+
+  --info: #7a2a5c;
+
+  --surface: rgb(255 255 255 / 0.58);
+  --surface-solid: #f4eaf1;
+  --line: rgb(61 16 44 / 0.16);
+  --control: rgb(61 16 44 / 0.06);
+  --hover: rgb(61 16 44 / 0.1);
+
+  --glass-border: rgb(255 255 255 / 0.95);
+  --glass-edge: rgb(103 32 77 / 0.1);
+  --glass-sheen: rgb(255 255 255 / 0.5);
+  --glass-shadow: 0 18px 50px -16px rgb(61 16 44 / 0.28);
+  --glass-glow: 0 0 70px rgb(240 90 53 / 0.08);
+  --glass-rim-high: rgb(255 255 255 / 0.9);
+  --glass-rim-low: rgb(61 16 44 / 0.08);
+  --glass-gloss: rgb(255 255 255 / 0.3);
+
+  --blob-1: #f4a9cc;
+  --blob-2: #ffcf4d;
+  --blob-3: #f58a64;
+  --blob-opacity: 0.7;
+
+  --band-a: #e9d6e3;
+  --band-b: #ffe9ae;
+}
+
+/* Variantes de color de las tarjetas: iguales en los dos temas */
+:root {
+  --card-plum-bg: #67204d;
+  --card-plum-fg: #ffffff;
+  --card-plum-accent: #ffb000;
+  --card-sun-bg: #ffe9ae;
+  --card-sun-fg: #3d102c;
+  --card-sun-accent: #f05a35;
+  --card-coral-bg: #f05a35;
+  --card-coral-fg: #221c24;
+  --card-coral-accent: #ffe9ae;
+  --card-lilac-bg: #f4eaf1;
+  --card-lilac-fg: #3d102c;
+  --card-lilac-accent: #e83e83;
+}

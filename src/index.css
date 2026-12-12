@@ -1,6 +1,194 @@
-/* Estilos base provisionales. Los definitivos llegan con la tarea T09. */
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: system-ui, sans-serif;
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import './styles/tokens.css';
+
+/* Los tokens de tokens.css se exponen como utilidades de Tailwind (bg-bg, text-fg, fill-card-fg…) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-from: var(--accent-from);
+  --color-accent-to: var(--accent-to);
+  --color-on-accent: var(--on-accent);
+  --color-brand-from: var(--brand-from);
+  --color-brand-to: var(--brand-to);
+  --color-on-brand: var(--on-brand);
+  --color-tone-a: var(--tone-a);
+  --color-tone-b: var(--tone-b);
+  --color-tone-c: var(--tone-c);
+  --color-info: var(--info);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-hover: var(--hover);
+  --color-band-a: var(--band-a);
+  --color-band-b: var(--band-b);
+  /* Colores de la tarjeta de delante: los fija cada variante (.tone-plum…) */
+  --color-card-bg: var(--card-bg);
+  --color-card-fg: var(--card-fg);
+  --color-card-accent: var(--card-accent);
+
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+  --spacing-touch: var(--spacing-touch);
+
+  --font-sans:
+    'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+}
+
+/* Cristal: fondo translúcido, bisel, borde brillante y brillo especular */
+@utility glass {
+  position: relative;
+  /* Contexto propio: el borde y el brillo (z-index -1) quedan detrás del contenido */
+  isolation: isolate;
+  background-color: var(--surface-solid);
+  box-shadow:
+    inset 1px 1px 0 var(--glass-rim-high),
+    inset -1px -1px 0 var(--glass-rim-low),
+    var(--glass-shadow),
+    var(--glass-glow);
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background-color: var(--surface);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      var(--glass-border),
+      var(--glass-edge) 45%,
+      var(--glass-border)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 65%;
+    height: 55%;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse at 0% 0%, var(--glass-sheen), transparent 65%),
+      linear-gradient(160deg, var(--glass-gloss), transparent 60%);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* Ancho máximo de la página, común a todas las secciones */
+@utility page-width {
+  margin-inline: auto;
+  max-width: 72rem;
+}
+
+/* Variantes de color de las tarjetas */
+@utility tone-plum {
+  --card-bg: var(--card-plum-bg);
+  --card-fg: var(--card-plum-fg);
+  --card-accent: var(--card-plum-accent);
+}
+@utility tone-sun {
+  --card-bg: var(--card-sun-bg);
+  --card-fg: var(--card-sun-fg);
+  --card-accent: var(--card-sun-accent);
+}
+@utility tone-coral {
+  --card-bg: var(--card-coral-bg);
+  --card-fg: var(--card-coral-fg);
+  --card-accent: var(--card-coral-accent);
+}
+@utility tone-lilac {
+  --card-bg: var(--card-lilac-bg);
+  --card-fg: var(--card-lilac-fg);
+  --card-accent: var(--card-lilac-accent);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  /* Manchas de fondo: tres degradados fijos, sin filter: blur (más barato) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--blob-opacity);
+    background:
+      radial-gradient(45rem 40rem at 8% 6%, var(--blob-1), transparent 70%),
+      radial-gradient(40rem 36rem at 96% 38%, var(--blob-2), transparent 70%),
+      radial-gradient(46rem 40rem at 30% 100%, var(--blob-3), transparent 70%);
+  }
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Alterna los iconos del botón de tema con CSS, para no desajustar la hidratación */
+.theme-icon-sun {
+  display: none;
+}
+:root[data-theme='light'] .theme-icon-sun {
+  display: block;
+}
+:root[data-theme='light'] .theme-icon-moon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
