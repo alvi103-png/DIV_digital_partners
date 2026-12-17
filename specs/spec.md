@@ -116,6 +116,8 @@ Las tarjetas se muestran en dos columnas (una en móvil).
 
 No se ofrecen tiendas en línea por ahora.
 
+Cualquier recomendación de la web, incluida la del diagnóstico (apartado 5.8), usa solo estos cuatro servicios y sus nombres.
+
 ### 5.4 Proceso
 
 Título: "Cuatro pasos, sin sorpresas". Pasos en filas numeradas, con icono y líneas de separación.
@@ -160,6 +162,52 @@ Antes del pie, un cierre con el título "Empieza por contarnos qué necesitas" y
 - "© 2026 DIV · Digital Partners".
 - Enlace al aviso de privacidad.
 
+### 5.8 Diagnóstico digital
+
+Bloque con `id` "diagnostico", entre la frase destacada y el contacto. Ayuda a quien no sabe por dónde empezar. Las preguntas viven en `src/data/diagnostic.ts` y las reglas en `src/lib/ui/diagnostic.ts`.
+
+- Título: "¿No sabes por dónde empezar? Empecemos por escucharte."
+- Texto: "Responde 6 preguntas sencillas sobre tu negocio y te diremos qué te conviene más. Sin tecnicismos y sin compromiso."
+- Botón: "Hacer el diagnóstico". Abre el cuestionario en el mismo sitio, sin página nueva. No es un botón de contacto: no lleva al formulario.
+
+**Pasos.** Se indica "Paso X de 6" y se puede volver atrás sin perder lo respondido.
+
+| Paso | Título | Preguntas |
+| --- | --- | --- |
+| 1 | "Primero, cuéntanos sobre tu negocio" | Tipo de negocio y sector. Una opción de cada, obligatorias |
+| 2 | "¿Dónde estás hoy en lo digital?" | Situación digital. Varias opciones, mínimo una |
+| 3 | "¿Qué te gustaría conseguir?" | Objetivos. Varias opciones, mínimo una |
+| 4 | "¿Qué tareas te roban más tiempo?" | Tareas (varias) y horas a la semana (una). Todo opcional |
+| 5 | "Plazos y presupuesto" | Plazo y presupuesto. Una opción de cada, obligatorias |
+| 6 | "¿Cómo te contactamos?" | Nombre\*, email\*, nombre del negocio o web, teléfono, "¿Algo más que debamos saber?" y aceptación del aviso de privacidad\* |
+
+Los rangos de presupuesto (menos de 1.500 €, 1.500 – 5.000 €, más de 5.000 € y "Aún no lo sé") son provisionales. Los elige la persona que responde: no son precios de DIV.
+
+**Recomendación.** Pueden salir varios servicios, siempre con los nombres del apartado 5.3. Cada uno lleva una frase que explica el porqué según lo respondido.
+
+| Servicio | Se recomienda si |
+| --- | --- |
+| Páginas web | La situación incluye "sin web", "web mejorable" o "web que funciona y quiere crecer", o el objetivo es que la encuentren en Google o conseguir clientes |
+| Automatizaciones | Hay alguna tarea marcada, el objetivo es ahorrar tiempo o gestionar reservas o citas, o la situación es "muchas herramientas sueltas" |
+| Soluciones para el día a día | El objetivo es ordenar clientes y datos o una app para clientes, o las tareas incluyen facturas o seguimiento |
+| Inteligencia artificial | El objetivo es usar IA, o la tarea es responder emails y WhatsApp |
+
+Si no sale ninguno, se recomienda Páginas web.
+
+**Pantalla final.**
+
+- Título: "Gracias, {nombre}. Este es tu punto de partida."
+- Recomendaciones, resumen de las respuestas y botón "Volver a empezar", que borra todo y vuelve al paso 1.
+- Cierre: "Te escribimos en menos de 24 horas hábiles."
+- Mientras el envío no esté conectado, la pantalla avisa con honestidad de que no se envía nada y no promete lo contrario. El aviso se quita al conectar el envío.
+
+**Reglas.**
+
+- No aparecen SEO, marketing ni tiendas en línea.
+- Ningún botón promete una reserva o una agenda. Las opciones sobre citas y reservas describen lo que quiere la persona, no un servicio de DIV.
+- Las respuestas no se guardan ni se registran en el navegador. Solo existen en pantalla hasta que se envían.
+- Accesibilidad: cada pregunta es un `fieldset` con `legend`, con radios y casillas reales. El foco pasa al título al cambiar de paso, los errores dicen cómo corregirlos, las zonas táctiles miden 44 px o más y las animaciones se reducen si el dispositivo lo pide.
+
 ## 6. Requisitos generales
 
 - Se ve y se usa bien en móvil, tableta y ordenador, sin desplazamiento horizontal.
@@ -175,7 +223,7 @@ Antes del pie, un cierre con el título "Empieza por contarnos qué necesitas" y
 
 ## 8. Alcance
 
-**Entra en la versión 1:** las secciones del apartado 5, el aviso de privacidad y la adaptación a móvil.
+**Entra en la versión 1:** las secciones del apartado 5 (incluido el diagnóstico digital), el aviso de privacidad y la adaptación a móvil.
 
 **Queda para más adelante:** logo, precios, casos de éxito y testimonios, blog, venta o pago en línea en esta web, calendario de citas, correo y teléfono visibles, fotos de las socias y otros idiomas.
 
@@ -185,7 +233,9 @@ Antes del pie, un cierre con el título "Empieza por contarnos qué necesitas" y
 
 - [ ] El nombre aparece como DIV · Digital Partners y no queda ninguna mención a "raíz".
 - [ ] Se muestran los cuatro servicios y no hay menciones a SEO ni marketing.
-- [ ] Todos los botones de contacto llevan al formulario y ninguno promete una agenda o reserva.
+- [ ] Todos los botones de contacto llevan al formulario, salvo "Hacer el diagnóstico", que abre el cuestionario. Ninguno promete una agenda o reserva.
+- [ ] El diagnóstico se completa en móvil y con teclado, y su recomendación solo menciona los cuatro servicios.
+- [ ] Un diagnóstico de prueba llega a las dos socias.
 - [ ] El formulario no se envía sin los tres campos válidos y la privacidad aceptada.
 - [ ] Un mensaje de prueba llega a las dos socias.
 - [ ] La página se puede usar completa en móvil y con teclado.
@@ -198,6 +248,8 @@ Antes del pie, un cierre con el título "Empieza por contarnos qué necesitas" y
 | Personalizar el diseño para que no se parezca a la plantilla de referencia | Sí |
 | Redactar y revisar el aviso de privacidad y, si corresponde, el aviso legal | Sí |
 | Crear el correo con dominio propio que recibirá los mensajes (depende del dominio) | Sí |
+| Conectar el envío del diagnóstico (T17), quitar su aviso de "no envía" y confirmar que la frase de las 24 horas es cierta | Sí |
+| Revisar los rangos de presupuesto del diagnóstico | No |
 | Elegir y registrar el dominio | Sí |
 | Elegir la tipografía definitiva | Sí |
 | Cerrar el catálogo definitivo | No |
