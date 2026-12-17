@@ -1,6 +1,8 @@
-import { m } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import type { FeatureData } from '../data/content'
 import { CardDeck } from './deck/CardDeck'
+import { FlipWord } from './FlipWord'
 import { BrandMark, Icon } from './Icon'
 import { PhotoCarousel } from './PhotoCarousel'
 import { PillLink } from './PillLink'
@@ -12,6 +14,7 @@ export function FeatureSection({
   id,
   title,
   stacked,
+  swapNames,
   text,
   cta,
   band,
@@ -29,6 +32,15 @@ export function FeatureSection({
       <BrandMark className="size-[0.55em]" />
     </m.span>
   )
+  const reduced = useReducedMotion()
+  const [flipped, setFlipped] = useState(false)
+  useEffect(() => {
+    if (!swapNames || reduced) return
+    const timer = setInterval(() => setFlipped((value) => !value), 4000)
+    return () => clearInterval(timer)
+  }, [swapNames, reduced])
+  const side = flipped ? 1 : 0
+
   return (
     <section
       id={id}
@@ -46,7 +58,22 @@ export function FeatureSection({
             </>
           ) : (
             <>
-              {title[0]} {mark} {title[1]}
+              {swapNames ? (
+                <>
+                  <span className="sr-only">{title.join(' ')}</span>
+                  <FlipWord
+                    words={[title[0], title[1]]}
+                    index={side}
+                    align="right"
+                  />{' '}
+                  {mark}{' '}
+                  <FlipWord words={[title[1], title[0]]} index={side} delay={0.12} />
+                </>
+              ) : (
+                <>
+                  {title[0]} {mark} {title[1]}
+                </>
+              )}
             </>
           )}
         </h2>

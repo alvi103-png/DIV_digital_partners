@@ -38,6 +38,8 @@ export interface FeatureData {
   title: [string, string]
   /** Una frase por línea y el símbolo de marca debajo, centrado. */
   stacked?: boolean
+  /** Los dos nombres del título intercambian su lugar cada pocos segundos. */
+  swapNames?: boolean
   text?: string
   cta: string
   /** Franja de color de fondo de la sección. */
@@ -183,6 +185,7 @@ export const features: FeatureData[] = [
   {
     id: 'nosotras',
     title: ['Viviana', 'Damaris'],
+    swapNames: true,
     band: 'b',
     text: 'Dos socias que unen diseño, tecnología y estrategia.',
     cta: contactCta,
