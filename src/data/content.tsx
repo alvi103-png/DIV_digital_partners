@@ -96,8 +96,8 @@ const teamPhotos: CarouselPhoto[] = [
   },
   {
     src: hackmeridianImg,
-    alt: 'Damaris y Viviana en el Hack Meridian',
-    focus: '50% 25%',
+    alt: 'Damaris y Viviana en el Meridian 2026 de Lisboa',
+    focus: '50% 55%',
   },
 ]
 
