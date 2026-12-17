@@ -182,7 +182,7 @@ export const features: FeatureData[] = [
   },
   {
     id: 'nosotras',
-    title: ['Viviana', 'y Damaris'],
+    title: ['Viviana', 'Damaris'],
     band: 'b',
     text: 'Dos socias que unen diseño, tecnología y estrategia.',
     cta: contactCta,
