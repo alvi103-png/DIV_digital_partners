@@ -35,6 +35,7 @@ El dominio y el correo condicionan el envío del formulario: conviene empezar po
 | [ ] | T13 | Proceso, Nosotras y cierre | Claude Code | T06, T09 | Textos iguales al spec y botón que lleva al formulario |
 | [ ] | T14 | Formulario sin envío real: validación, mensajes y casilla de privacidad | Claude Code | T11 | No se acepta con datos incompletos, no borra lo escrito y avisa de que aún no envía |
 | [ ] | T15 | Página para el aviso de privacidad y, si corresponde, el aviso legal | Claude Code | T08 | Se abre desde el formulario y el pie |
+| [ ] | T22 | Diagnóstico digital de 6 pasos, sin envío real (apartado 5.8 del spec) | Claude Code | T09, T14 | Se completa en móvil y con teclado, recomienda solo los cuatro servicios, "Atrás" conserva las respuestas y la pantalla final avisa de que aún no envía |
 
 ## Fase 4: envío, textos legales y pruebas
 
@@ -43,14 +44,16 @@ El dominio y el correo condicionan el envío del formulario: conviene empezar po
 | [ ] | T16 | Decidir cómo se envía el formulario | Ambas | T02, T04 | Decisión anotada en el plan |
 | [ ] | T17 | Conectar el envío, con protección contra spam | Claude Code | T03, T14, T16 | Un mensaje de prueba llega a ambas y un fallo muestra el aviso de error |
 | [ ] | T18 | Redactar los textos legales y que los revise una persona entendida | Sin asignar | T16 | Textos aprobados y publicados en su página |
-| [ ] | T19 | Revisar móvil, tableta, escritorio, teclado, contraste y animación reducida | Ambas, con Claude Code | T10 a T15 | Se cumplen los apartados 6 y 9 del spec |
+| [ ] | T23 | Conectar el envío del diagnóstico, en `submitDiagnostic` (`src/lib/submitDiagnostic.ts`), con la misma protección contra spam que el formulario | Claude Code | T17, T22 | Un diagnóstico de prueba llega a ambas y un fallo muestra el aviso de error |
+| [ ] | T24 | Dejar el diagnóstico listo para publicar: quitar el aviso "esta versión todavía no envía" (`diagnostic.result.notConnected` en `src/data/content.tsx`), confirmar que la frase "Te escribimos en menos de 24 horas hábiles" es cierta, enlazar el aviso de privacidad ya redactado en lugar de "(pendiente de redactar)" y revisar los rangos de presupuesto | Ambas, con Claude Code | T18, T23 | En la web no queda ningún aviso de "pendiente" ni de "no envía", y los rangos están aprobados por ambas |
+| [ ] | T19 | Revisar móvil, tableta, escritorio, teclado, contraste y animación reducida | Ambas, con Claude Code | T10 a T15, T22 | Se cumplen los apartados 6 y 9 del spec |
 
 ## Fase 5: publicación (finales de diciembre)
 
 | Hecho | N.º | Tarea | Responsable | Depende de | Se comprueba |
 |---|---|---|---|---|---|
 | [ ] | T20 | Publicar en Cloudflare y conectar el dominio | Claude Code, con acceso dado por vosotras | T02, T04, T19 | La web abre con el dominio y conexión segura |
-| [ ] | T21 | Prueba final en la web publicada | Ambas | T17, T18, T20 | Todos los criterios del spec marcados |
+| [ ] | T21 | Prueba final en la web publicada | Ambas | T17, T18, T20, T23, T24 | Todos los criterios del spec marcados |
 
 T20 puede hacerse antes en una dirección de prueba. La web no se anuncia hasta cumplir T21.
 
