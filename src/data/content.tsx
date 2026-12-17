@@ -4,6 +4,12 @@
  * edita aquí (y su ilustración en components/illustrations.tsx).
  */
 import type { ComponentType } from 'react'
+import vivianaImg from '../assets/fotos/web/viviana_linkedin.jpg'
+import damarisImg from '../assets/fotos/web/damaris_linkedin.jpg'
+import juntasImg from '../assets/fotos/web/juntas_hackbarna.jpg'
+import buildingImg from '../assets/fotos/web/building_together.jpg'
+import hackmeridianImg from '../assets/fotos/web/hackmeridian.jpg'
+import type { CarouselPhoto } from '../components/PhotoCarousel'
 import {
   AssistantIllustration,
   AutomationIllustration,
@@ -39,6 +45,8 @@ export interface FeatureData {
   band?: 'a' | 'b'
   deckLabel: string
   cards: DeckCard[]
+  /** Carrusel de fotos que se muestra bajo el título. */
+  photos?: CarouselPhoto[]
 }
 
 export const brand = { name: 'DIV', suffix: 'Digital Partners' }
@@ -68,6 +76,30 @@ export const audience = {
   title: 'Para quién trabajamos',
   items: ['Pymes', 'Autónomos', 'España', 'Latinoamérica', 'Trabajo en remoto'],
 }
+
+const teamPhotos: CarouselPhoto[] = [
+  {
+    src: vivianaImg,
+    alt: 'Viviana sonriendo frente a un muro de plantas',
+    focus: '50% 30%',
+  },
+  { src: juntasImg, alt: 'Viviana y Damaris en el Hackbarna', focus: '50% 30%' },
+  {
+    src: damarisImg,
+    alt: 'Damaris sonriendo con la playa de Barcelona de fondo',
+    focus: '47% 30%',
+  },
+  {
+    src: buildingImg,
+    alt: 'Viviana y Damaris trabajando con sus portátiles en un hackathon',
+    focus: '50% 30%',
+  },
+  {
+    src: hackmeridianImg,
+    alt: 'Damaris y Viviana en el Hack Meridian',
+    focus: '50% 25%',
+  },
+]
 
 const contactCta = 'Cuéntanos tu proyecto'
 
@@ -153,6 +185,7 @@ export const features: FeatureData[] = [
     text: 'Dos socias que unen diseño, tecnología y estrategia.',
     cta: contactCta,
     deckLabel: 'Lo que unimos Viviana y Damaris',
+    photos: teamPhotos,
     cards: [
       { id: 'diseno', title: ['Diseño'], tone: 'coral', media: DesignIllustration },
       { id: 'tecnologia', title: ['Tecnología'], tone: 'plum', media: TechIllustration },

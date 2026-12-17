@@ -2,6 +2,7 @@ import { m } from 'motion/react'
 import type { FeatureData } from '../data/content'
 import { CardDeck } from './deck/CardDeck'
 import { BrandMark, Icon } from './Icon'
+import { PhotoCarousel } from './PhotoCarousel'
 import { PillLink } from './PillLink'
 import { Reveal } from './Reveal'
 
@@ -15,6 +16,7 @@ export function FeatureSection({
   band,
   cards,
   deckLabel,
+  photos,
 }: FeatureData) {
   return (
     <section
@@ -43,6 +45,7 @@ export function FeatureSection({
           />
         </PillLink>
       </Reveal>
+      {photos && <PhotoCarousel photos={photos} label={`Fotos de ${title.join(' ')}`} />}
       <CardDeck cards={cards} label={deckLabel} />
     </section>
   )

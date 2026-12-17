@@ -97,6 +97,13 @@
   }
 }
 
+/* Carrusel de fotos: desplaza la mitad (la lista va duplicada) y vuelve sin salto */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Ancho máximo de la página, común a todas las secciones */
 @utility page-width {
   margin-inline: auto;
