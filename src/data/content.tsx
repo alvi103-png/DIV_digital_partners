@@ -36,6 +36,8 @@ export interface DeckCard {
 export interface FeatureData {
   id: string
   title: [string, string]
+  /** Una frase por línea y el símbolo de marca debajo, centrado. */
+  stacked?: boolean
   text?: string
   cta: string
   /** Franja de color de fondo de la sección. */
@@ -104,7 +106,8 @@ const contactCta = 'Cuéntanos tu proyecto'
 export const features: FeatureData[] = [
   {
     id: 'servicios',
-    title: ['Todo lo digital de tu negocio,', 'en un solo lugar'],
+    title: ['Todo lo digital de tu negocio', 'en un solo lugar'],
+    stacked: true,
     text: 'Elige un servicio o combínalos. Todos están pensados para funcionar juntos.',
     cta: contactCta,
     deckLabel: 'Servicios de DIV',
