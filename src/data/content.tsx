@@ -144,7 +144,8 @@ export const features: FeatureData[] = [
   },
   {
     id: 'proceso',
-    title: ['Cuatro pasos,', 'sin sorpresas'],
+    title: ['Cuatro pasos', 'Sin sorpresas'],
+    stacked: true,
     band: 'a',
     cta: contactCta,
     deckLabel: 'Proceso de trabajo',
