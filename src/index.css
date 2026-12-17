@@ -97,10 +97,23 @@
   }
 }
 
+/* Carrusel de fotos: desplaza la mitad (la lista va duplicada) y vuelve sin salto */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Ancho máximo de la página, común a todas las secciones */
 @utility page-width {
   margin-inline: auto;
   max-width: 72rem;
+}
+
+/* Ancho de la barra y la tarjeta del hero (1088 px, como la maqueta original): comparten borde */
+@utility page-width-wide {
+  margin-inline: auto;
+  max-width: 68rem;
 }
 
 /* Variantes de color de las tarjetas */
@@ -168,17 +181,6 @@
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
-}
-
-/* Alterna los iconos del botón de tema con CSS, para no desajustar la hidratación */
-.theme-icon-sun {
-  display: none;
-}
-:root[data-theme='light'] .theme-icon-sun {
-  display: block;
-}
-:root[data-theme='light'] .theme-icon-moon {
-  display: none;
 }
 
 /* Entrada suave de cada paso del diagnóstico (se anula con prefers-reduced-motion) */

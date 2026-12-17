@@ -1,15 +1,20 @@
+import logo from '../assets/logos/div-horizontal-negativo.svg'
 import { brand } from '../data/content'
 
-/** Logo en texto (aún no hay logo gráfico). Hereda el color del contenedor. */
-export function Wordmark() {
+/** Logo horizontal de DIV con el nombre (versión para fondo oscuro). */
+export function Wordmark({ size = 'md' }: { size?: 'md' | 'lg' }) {
   return (
     <a
       href="#inicio"
       aria-label={`${brand.name} ${brand.suffix}, ir al inicio`}
-      className="inline-flex min-h-touch w-fit items-baseline gap-2.5 self-center"
+      className="inline-flex min-h-touch w-fit items-center self-center"
     >
-      <b className="text-3xl font-medium tracking-[-0.03em]">{brand.name}</b>
-      <span className="hidden text-[15px] opacity-85 sm:inline">{brand.suffix}</span>
+      <img
+        src={logo}
+        alt=""
+        className={size === 'lg' ? 'h-11 w-auto' : 'h-[38px] w-auto'}
+        draggable={false}
+      />
     </a>
   )
 }

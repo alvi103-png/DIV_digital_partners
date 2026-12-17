@@ -4,17 +4,20 @@
  * edita aquí (y su ilustración en components/illustrations.tsx).
  */
 import type { ComponentType } from 'react'
+import vivianaImg from '../assets/fotos/web/viviana_linkedin.jpg'
+import damarisImg from '../assets/fotos/web/damaris_linkedin.jpg'
+import juntasImg from '../assets/fotos/web/juntas_hackbarna.jpg'
+import buildingImg from '../assets/fotos/web/building_together.jpg'
+import hackmeridianImg from '../assets/fotos/web/hackmeridian.jpg'
+import type { CarouselPhoto } from '../components/PhotoCarousel'
 import {
   AssistantIllustration,
   AutomationIllustration,
   BuildIllustration,
-  DesignIllustration,
   EverydayIllustration,
   GrowIllustration,
   ListenIllustration,
   ProposeIllustration,
-  StrategyIllustration,
-  TechIllustration,
   WebIllustration,
 } from '../components/illustrations'
 
@@ -33,12 +36,19 @@ export interface DeckCard {
 export interface FeatureData {
   id: string
   title: [string, string]
+  /** Una frase por línea y el símbolo de marca debajo, centrado. */
+  stacked?: boolean
+  /** Los dos nombres del título intercambian su lugar cada pocos segundos. */
+  swapNames?: boolean
   text?: string
   cta: string
   /** Franja de color de fondo de la sección. */
   band?: 'a' | 'b'
-  deckLabel: string
-  cards: DeckCard[]
+  /** Sin tarjetas, la sección no muestra el mazo. */
+  deckLabel?: string
+  cards?: DeckCard[]
+  /** Carrusel de fotos que se muestra bajo el título. */
+  photos?: CarouselPhoto[]
 }
 
 export const brand = { name: 'DIV', suffix: 'Digital Partners' }
@@ -62,14 +72,6 @@ export const hero = {
   text: 'Páginas web, automatizaciones e inteligencia artificial para negocios que quieren crecer sin complicarse.',
   cta: { label: 'Cuéntanos tu proyecto', href: '#contacto' },
   note: 'Te escribimos en menos de 24 horas hábiles.',
-  chips: [
-    { icon: 'monitor', title: 'Páginas web', detail: 'Rápidas y fáciles de actualizar' },
-    {
-      icon: 'workflow',
-      title: 'Automatizaciones',
-      detail: 'Formulario, lista de clientes y WhatsApp',
-    },
-  ],
 } as const
 
 export const audience = {
@@ -77,12 +79,37 @@ export const audience = {
   items: ['Pymes', 'Autónomos', 'España', 'Latinoamérica', 'Trabajo en remoto'],
 }
 
+const teamPhotos: CarouselPhoto[] = [
+  {
+    src: vivianaImg,
+    alt: 'Viviana sonriendo frente a un muro de plantas',
+    focus: '50% 30%',
+  },
+  { src: juntasImg, alt: 'Viviana y Damaris en el Hackbarna', focus: '50% 30%' },
+  {
+    src: damarisImg,
+    alt: 'Damaris sonriendo con la playa de Barcelona de fondo',
+    focus: '47% 30%',
+  },
+  {
+    src: buildingImg,
+    alt: 'Viviana y Damaris trabajando con sus portátiles en un hackathon',
+    focus: '50% 30%',
+  },
+  {
+    src: hackmeridianImg,
+    alt: 'Damaris y Viviana en el Meridian 2026 de Lisboa',
+    focus: '50% 55%',
+  },
+]
+
 const contactCta = 'Cuéntanos tu proyecto'
 
 export const features: FeatureData[] = [
   {
     id: 'servicios',
-    title: ['Todo lo digital de tu negocio,', 'en un solo lugar'],
+    title: ['Todo lo digital de tu negocio', 'en un solo lugar'],
+    stacked: true,
     text: 'Elige un servicio o combínalos. Todos están pensados para funcionar juntos.',
     cta: contactCta,
     deckLabel: 'Servicios de DIV',
@@ -119,7 +146,8 @@ export const features: FeatureData[] = [
   },
   {
     id: 'proceso',
-    title: ['Cuatro pasos,', 'sin sorpresas'],
+    title: ['Cuatro pasos', 'Sin sorpresas'],
+    stacked: true,
     band: 'a',
     cta: contactCta,
     deckLabel: 'Proceso de trabajo',
@@ -156,21 +184,12 @@ export const features: FeatureData[] = [
   },
   {
     id: 'nosotras',
-    title: ['Viviana', 'y Damaris'],
+    title: ['Viviana', 'Damaris'],
+    swapNames: true,
     band: 'b',
     text: 'Dos socias que unen diseño, tecnología y estrategia.',
     cta: contactCta,
-    deckLabel: 'Lo que unimos Viviana y Damaris',
-    cards: [
-      { id: 'diseno', title: ['Diseño'], tone: 'coral', media: DesignIllustration },
-      { id: 'tecnologia', title: ['Tecnología'], tone: 'plum', media: TechIllustration },
-      {
-        id: 'estrategia',
-        title: ['Estrategia'],
-        tone: 'sun',
-        media: StrategyIllustration,
-      },
-    ],
+    photos: teamPhotos,
   },
 ]
 

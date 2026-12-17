@@ -1,7 +1,6 @@
 import { navLinks } from '../data/content'
 import { useNavIntent } from '../hooks/useNavIntent'
 import { directionForIndex } from '../lib/ui/navIntent'
-import { ThemeToggle } from './ThemeToggle'
 import { Wordmark } from './Wordmark'
 
 /** En móvil solo se ven Servicios y Contacto. */
@@ -12,8 +11,8 @@ export function Navbar() {
   const intent = useNavIntent()
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-brand-to text-on-brand">
-      <div className="page-width flex h-[72px] items-center justify-between gap-4 px-4">
+    <header className="fixed inset-x-0 top-0 z-50 bg-brand-to px-[clamp(16px,4vw,48px)] text-on-brand">
+      <div className="flex h-[72px] items-center justify-between gap-4">
         <Wordmark />
         <nav
           aria-label="Principal"
@@ -36,7 +35,6 @@ export function Navbar() {
               </a>
             )
           })}
-          <ThemeToggle />
         </nav>
       </div>
     </header>

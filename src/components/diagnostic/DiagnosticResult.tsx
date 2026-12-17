@@ -14,7 +14,7 @@ interface DiagnosticResultProps {
 
 /** Nombre del servicio tal como aparece en el catálogo de la web. */
 function serviceName(id: string): string {
-  const card = features.find((f) => f.id === 'servicios')?.cards.find((c) => c.id === id)
+  const card = features.find((f) => f.id === 'servicios')?.cards?.find((c) => c.id === id)
   return card ? card.title.join(' ') : id
 }
 

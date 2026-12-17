@@ -1,38 +1,83 @@
-import { m } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import type { FeatureData } from '../data/content'
 import { CardDeck } from './deck/CardDeck'
+import { FlipWord } from './FlipWord'
 import { BrandMark, Icon } from './Icon'
-import { PillLink } from './PillLink'
+import { PhotoCarousel } from './PhotoCarousel'
+import { PillButton, PillLink } from './PillLink'
 import { Reveal } from './Reveal'
+import { useMotionPaused } from '../hooks/useMotionPaused'
 
 const bandClass = { a: 'bg-band-a', b: 'bg-band-b' }
 
 export function FeatureSection({
   id,
   title,
+  stacked,
+  swapNames,
   text,
   cta,
   band,
   cards,
   deckLabel,
+  photos,
 }: FeatureData) {
+  const mark = (
+    <m.span
+      className="inline-block align-middle text-accent"
+      whileInView={{ rotate: [0, -14, 12, -8, 4, 0] }}
+      viewport={{ once: true, amount: 1 }}
+      transition={{ duration: 0.8 }}
+    >
+      <BrandMark className="size-[0.55em]" />
+    </m.span>
+  )
+  const reduced = useReducedMotion()
+  const [paused, togglePaused] = useMotionPaused()
+  const [flipped, setFlipped] = useState(false)
+  useEffect(() => {
+    if (!swapNames || reduced || paused) return
+    const timer = setInterval(() => setFlipped((value) => !value), 4000)
+    return () => clearInterval(timer)
+  }, [swapNames, reduced, paused])
+  const side = flipped ? 1 : 0
+
   return (
     <section
       id={id}
       className={`scroll-mt-28 overflow-x-clip px-4 py-16 md:py-24 ${band ? bandClass[band] : ''}`}
     >
-      <Reveal className="mx-auto flex max-w-5xl flex-col items-center gap-7 text-center">
-        <h2 className="text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] tracking-[-0.05em]">
-          {title[0]}{' '}
-          <m.span
-            className="inline-block align-middle text-accent"
-            whileInView={{ rotate: [0, -14, 12, -8, 4, 0] }}
-            viewport={{ once: true, amount: 1 }}
-            transition={{ duration: 0.8 }}
-          >
-            <BrandMark className="size-[0.55em]" />
-          </m.span>{' '}
-          {title[1]}
+      <Reveal className="mx-auto flex max-w-6xl flex-col items-center gap-7 text-center">
+        <h2
+          className={`${stacked ? 'text-[clamp(2.25rem,6vw,5rem)]' : 'text-[clamp(3rem,9vw,6.5rem)]'} leading-[0.95] tracking-[-0.05em]`}
+        >
+          {stacked ? (
+            <>
+              <span className="block text-balance">{title[0]}</span>
+              <span className="block">{title[1]}</span>
+              <span className="mt-[0.2em] block">{mark}</span>
+            </>
+          ) : (
+            <>
+              {swapNames ? (
+                <>
+                  <span className="sr-only">{title.join(' ')}</span>
+                  <FlipWord
+                    words={[title[0], title[1]]}
+                    index={side}
+                    align="right"
+                  />{' '}
+                  {mark}{' '}
+                  <FlipWord words={[title[1], title[0]]} index={side} delay={0.12} />
+                </>
+              ) : (
+                <>
+                  {title[0]} {mark} {title[1]}
+                </>
+              )}
+            </>
+          )}
         </h2>
         {text && <p className="max-w-xl text-lg text-fg-2">{text}</p>}
         <PillLink href="#contacto" variant="secondary" className="group">
@@ -43,7 +88,22 @@ export function FeatureSection({
           />
         </PillLink>
       </Reveal>
-      <CardDeck cards={cards} label={deckLabel} />
+      {photos && (
+        <PhotoCarousel
+          photos={photos}
+          label={`Fotos de ${title.join(' ')}`}
+          paused={paused}
+        />
+      )}
+      {(photos || swapNames) && !reduced && (
+        <div className="mt-6 flex justify-center">
+          <PillButton variant="secondary" onClick={togglePaused} className="text-sm">
+            <Icon name={paused ? 'play' : 'pause'} className="size-4" />
+            {paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+          </PillButton>
+        </div>
+      )}
+      {cards && deckLabel && <CardDeck cards={cards} label={deckLabel} />}
     </section>
   )
 }
