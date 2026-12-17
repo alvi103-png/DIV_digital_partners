@@ -1,7 +1,6 @@
 import { navLinks } from '../data/content'
 import { useNavIntent } from '../hooks/useNavIntent'
 import { directionForIndex } from '../lib/ui/navIntent'
-import { ThemeToggle } from './ThemeToggle'
 import { Wordmark } from './Wordmark'
 
 /** En móvil solo se ven Servicios y Contacto. */
@@ -36,7 +35,6 @@ export function Navbar() {
               </a>
             )
           })}
-          <ThemeToggle />
         </nav>
       </div>
     </header>

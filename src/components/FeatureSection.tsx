@@ -46,7 +46,7 @@ export function FeatureSection({
         </PillLink>
       </Reveal>
       {photos && <PhotoCarousel photos={photos} label={`Fotos de ${title.join(' ')}`} />}
-      <CardDeck cards={cards} label={deckLabel} />
+      {cards && deckLabel && <CardDeck cards={cards} label={deckLabel} />}
     </section>
   )
 }

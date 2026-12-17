@@ -22,7 +22,6 @@ function readBlocks(selector: string): Tokens {
 }
 
 const dark = readBlocks(':root')
-const light = { ...dark, ...readBlocks(":root[data-theme='light']") }
 
 function toRgb(value: string): [number, number, number] {
   const hex = /^#([0-9a-f]{6})$/i.exec(value)
@@ -72,10 +71,8 @@ const cardPairs: [string, string, number][] = ['plum', 'sun', 'coral', 'lilac'].
   (t) => [`--card-${t}-fg`, `--card-${t}-bg`, 4.5],
 )
 
-describe.each([
-  ['oscuro', dark],
-  ['claro', light],
-] as const)('contraste WCAG AA, tema %s', (_name, tokens) => {
+describe('contraste WCAG AA', () => {
+  const tokens = dark
   it.each([...themePairs, ...cardPairs])('%s sobre %s ≥ %s', (fg, bg, min) => {
     expect(tokens[fg], `falta ${fg}`).toBeDefined()
     expect(tokens[bg], `falta ${bg}`).toBeDefined()
@@ -121,6 +118,5 @@ describe('tokens obligatorios', () => {
   ]
   it.each(required)('%s existe', (name) => {
     expect(dark[name]).toBeDefined()
-    expect(light[name]).toBeDefined()
   })
 })

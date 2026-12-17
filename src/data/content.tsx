@@ -14,13 +14,10 @@ import {
   AssistantIllustration,
   AutomationIllustration,
   BuildIllustration,
-  DesignIllustration,
   EverydayIllustration,
   GrowIllustration,
   ListenIllustration,
   ProposeIllustration,
-  StrategyIllustration,
-  TechIllustration,
   WebIllustration,
 } from '../components/illustrations'
 
@@ -43,8 +40,9 @@ export interface FeatureData {
   cta: string
   /** Franja de color de fondo de la sección. */
   band?: 'a' | 'b'
-  deckLabel: string
-  cards: DeckCard[]
+  /** Sin tarjetas, la sección no muestra el mazo. */
+  deckLabel?: string
+  cards?: DeckCard[]
   /** Carrusel de fotos que se muestra bajo el título. */
   photos?: CarouselPhoto[]
 }
@@ -184,18 +182,7 @@ export const features: FeatureData[] = [
     band: 'b',
     text: 'Dos socias que unen diseño, tecnología y estrategia.',
     cta: contactCta,
-    deckLabel: 'Lo que unimos Viviana y Damaris',
     photos: teamPhotos,
-    cards: [
-      { id: 'diseno', title: ['Diseño'], tone: 'coral', media: DesignIllustration },
-      { id: 'tecnologia', title: ['Tecnología'], tone: 'plum', media: TechIllustration },
-      {
-        id: 'estrategia',
-        title: ['Estrategia'],
-        tone: 'sun',
-        media: StrategyIllustration,
-      },
-    ],
   },
 ]
 
