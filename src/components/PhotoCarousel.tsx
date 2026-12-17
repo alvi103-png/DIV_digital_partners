@@ -28,9 +28,12 @@ function Photo({ src, alt, focus }: CarouselPhoto) {
 export function PhotoCarousel({
   photos,
   label,
+  paused = false,
 }: {
   photos: CarouselPhoto[]
   label: string
+  /** Pausa elegida con el botón; se suma a la pausa con ratón o foco. */
+  paused?: boolean
 }) {
   const reduced = useReducedMotion()
 
@@ -60,6 +63,7 @@ export function PhotoCarousel({
         className="flex w-max gap-4 pr-4 group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused]"
         style={{
           animation: `marquee ${photos.length * SECONDS_PER_PHOTO}s linear infinite`,
+          animationPlayState: paused ? 'paused' : undefined,
         }}
       >
         {[0, 1].map((copy) =>

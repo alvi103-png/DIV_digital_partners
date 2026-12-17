@@ -15,6 +15,13 @@ const paths: Record<string, ReactNode> = {
       <rect width="8" height="8" x="13" y="13" rx="2" />
     </>
   ),
+  pause: (
+    <>
+      <rect width="4" height="16" x="6" y="4" rx="1" />
+      <rect width="4" height="16" x="14" y="4" rx="1" />
+    </>
+  ),
+  play: <polygon points="6 3 20 12 6 21 6 3" />,
   'arrow-up': <path d="m5 12 7-7 7 7M12 19V5" />,
   'arrow-up-right': <path d="M7 7h10v10M7 17 17 7" />,
 }

@@ -5,8 +5,9 @@ import { CardDeck } from './deck/CardDeck'
 import { FlipWord } from './FlipWord'
 import { BrandMark, Icon } from './Icon'
 import { PhotoCarousel } from './PhotoCarousel'
-import { PillLink } from './PillLink'
+import { PillButton, PillLink } from './PillLink'
 import { Reveal } from './Reveal'
+import { useMotionPaused } from '../hooks/useMotionPaused'
 
 const bandClass = { a: 'bg-band-a', b: 'bg-band-b' }
 
@@ -33,12 +34,13 @@ export function FeatureSection({
     </m.span>
   )
   const reduced = useReducedMotion()
+  const [paused, togglePaused] = useMotionPaused()
   const [flipped, setFlipped] = useState(false)
   useEffect(() => {
-    if (!swapNames || reduced) return
+    if (!swapNames || reduced || paused) return
     const timer = setInterval(() => setFlipped((value) => !value), 4000)
     return () => clearInterval(timer)
-  }, [swapNames, reduced])
+  }, [swapNames, reduced, paused])
   const side = flipped ? 1 : 0
 
   return (
@@ -86,7 +88,21 @@ export function FeatureSection({
           />
         </PillLink>
       </Reveal>
-      {photos && <PhotoCarousel photos={photos} label={`Fotos de ${title.join(' ')}`} />}
+      {photos && (
+        <PhotoCarousel
+          photos={photos}
+          label={`Fotos de ${title.join(' ')}`}
+          paused={paused}
+        />
+      )}
+      {(photos || swapNames) && !reduced && (
+        <div className="mt-6 flex justify-center">
+          <PillButton variant="secondary" onClick={togglePaused} className="text-sm">
+            <Icon name={paused ? 'play' : 'pause'} className="size-4" />
+            {paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+          </PillButton>
+        </div>
+      )}
       {cards && deckLabel && <CardDeck cards={cards} label={deckLabel} />}
     </section>
   )
