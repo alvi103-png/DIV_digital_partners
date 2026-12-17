@@ -110,10 +110,10 @@
   max-width: 72rem;
 }
 
-/* Ancho de la barra y la tarjeta del hero: ocupan más pantalla y comparten borde */
+/* Ancho de la barra y la tarjeta del hero (1088 px, como la maqueta original): comparten borde */
 @utility page-width-wide {
   margin-inline: auto;
-  max-width: 88rem;
+  max-width: 68rem;
 }
 
 /* Variantes de color de las tarjetas */

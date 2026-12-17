@@ -11,7 +11,7 @@ export function Navbar() {
   const intent = useNavIntent()
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-brand-to px-4 text-on-brand sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 bg-brand-to px-[clamp(16px,4vw,48px)] text-on-brand">
       <div className="page-width-wide flex h-[72px] items-center justify-between gap-4">
         <Wordmark />
         <nav
