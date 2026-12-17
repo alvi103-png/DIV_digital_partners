@@ -110,6 +110,12 @@
   max-width: 72rem;
 }
 
+/* Ancho de la barra y la tarjeta del hero: ocupan más pantalla y comparten borde */
+@utility page-width-wide {
+  margin-inline: auto;
+  max-width: 88rem;
+}
+
 /* Variantes de color de las tarjetas */
 @utility tone-plum {
   --card-bg: var(--card-plum-bg);
