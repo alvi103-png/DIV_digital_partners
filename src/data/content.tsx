@@ -62,14 +62,6 @@ export const hero = {
   text: 'Páginas web, automatizaciones e inteligencia artificial para negocios que quieren crecer sin complicarse.',
   cta: { label: 'Cuéntanos tu proyecto', href: '#contacto' },
   note: 'Te escribimos en menos de 24 horas hábiles.',
-  chips: [
-    { icon: 'monitor', title: 'Páginas web', detail: 'Rápidas y fáciles de actualizar' },
-    {
-      icon: 'workflow',
-      title: 'Automatizaciones',
-      detail: 'Formulario, lista de clientes y WhatsApp',
-    },
-  ],
 } as const
 
 export const audience = {
