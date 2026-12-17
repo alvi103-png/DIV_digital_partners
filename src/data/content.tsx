@@ -179,6 +179,29 @@ export const highlight = {
   accent: 'soluciones que de verdad usas.',
 }
 
+/** Diagnóstico digital. Las preguntas están en data/diagnostic.ts. */
+export const diagnostic = {
+  id: 'diagnostico',
+  title: '¿No sabes por dónde empezar? Empecemos por escucharte.',
+  text: 'Responde 6 preguntas sencillas sobre tu negocio y te diremos qué te conviene más. Sin tecnicismos y sin compromiso.',
+  cta: 'Hacer el diagnóstico',
+  back: 'Atrás',
+  next: 'Siguiente',
+  finish: 'Ver mi punto de partida',
+  restart: 'Volver a empezar',
+  requiredNote: 'Los campos con * son obligatorios.',
+  result: {
+    title: (name: string) => `Gracias, ${name}. Este es tu punto de partida.`,
+    recommendations: 'Lo que te recomendamos',
+    summary: 'Lo que nos has contado',
+    closing: 'Te escribimos en menos de 24 horas hábiles.',
+    // Hasta que se conecte el envío (T17), la pantalla final avisa de que no se envía nada.
+    notConnected:
+      'Esta versión todavía no envía tus respuestas: el envío se conectará cuando DIV tenga su correo propio.',
+    sendError: 'No pudimos enviar tus respuestas. Inténtalo de nuevo en unos minutos.',
+  },
+}
+
 export const contact = {
   id: 'contacto',
   intro: {

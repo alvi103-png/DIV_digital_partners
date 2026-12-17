@@ -1,6 +1,7 @@
 import { BackToTop } from './components/BackToTop'
 import { AudienceRow } from './components/AudienceRow'
 import { ContactSection } from './components/ContactSection'
+import { DiagnosticSection } from './components/diagnostic/DiagnosticSection'
 import { FeatureSection } from './components/FeatureSection'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
@@ -30,6 +31,7 @@ export default function App() {
             <FeatureSection key={feature.id} {...feature} />
           ))}
           <Highlight />
+          <DiagnosticSection />
           <ContactSection />
         </main>
         <Footer />
