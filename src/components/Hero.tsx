@@ -1,22 +1,17 @@
+import symbol from '../assets/logos/simbolo-div.svg'
 import { hero } from '../data/content'
 import { PillLink } from './PillLink'
 
-/** Un "<" grande con los colores de la marca: dos brazos que se juntan en una punta redondeada. */
+/** Símbolo "<" de la marca, grande y recortado por los bordes de la tarjeta. */
 function Chevron() {
   return (
-    <svg
+    <img
+      src={symbol}
+      alt=""
       aria-hidden="true"
-      viewBox="0 0 400 400"
-      preserveAspectRatio="xMidYMid meet"
-      className="pointer-events-none absolute top-1/2 -right-[30%] h-[120%] -translate-y-1/2 overflow-visible opacity-25 sm:-right-[18%] sm:opacity-50 md:-right-[4%] md:h-[104%] md:opacity-100"
-      fill="none"
-      strokeWidth="92"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M150 200 L400 400" stroke="var(--accent-to)" />
-      <path d="M150 200 L400 0" stroke="var(--accent-from)" />
-    </svg>
+      draggable={false}
+      className="pointer-events-none absolute top-1/2 -right-[12%] h-[104%] w-auto -translate-y-1/2 opacity-25 sm:-right-[6%] sm:opacity-50 md:-right-[3%] md:h-[88%] md:opacity-100"
+    />
   )
 }
 
