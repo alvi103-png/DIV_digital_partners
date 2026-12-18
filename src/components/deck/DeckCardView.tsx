@@ -99,10 +99,10 @@ export function DeckCardView({
   const Media = card.media
 
   return (
-    <m.article
+    <m.div
       role="group"
-      aria-roledescription="slide"
-      aria-label={`${index + 1} de ${total}`}
+      aria-roledescription="tarjeta"
+      aria-label={`${index + 1} de ${total}: ${card.title.join(' ')}`}
       aria-hidden={isFront || spread ? undefined : true}
       initial={{ opacity: 0, scale: 0.8, filter: 'brightness(1)', boxShadow: SHADOW }}
       animate={
@@ -147,7 +147,7 @@ export function DeckCardView({
       >
         {card.title.map((line) => (
           <span key={line} className="block">
-            {line}
+            {line}{' '}
           </span>
         ))}
       </h3>
@@ -163,6 +163,6 @@ export function DeckCardView({
           </div>
         )}
       </div>
-    </m.article>
+    </m.div>
   )
 }

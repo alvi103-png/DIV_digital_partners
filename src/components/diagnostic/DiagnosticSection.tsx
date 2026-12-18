@@ -17,21 +17,25 @@ export function DiagnosticSection() {
         */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-16 left-0 -z-10 size-[26rem] max-w-full opacity-70 bg-[radial-gradient(closest-side,var(--blob-2),transparent)] md:-left-12"
+          className="pointer-events-none absolute -top-16 left-0 -z-10 size-[26rem] max-w-full opacity-20 md:opacity-40 bg-[radial-gradient(closest-side,var(--blob-2),transparent)] md:-left-12"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 -bottom-16 -z-10 size-[28rem] max-w-full opacity-70 bg-[radial-gradient(closest-side,var(--blob-3),transparent)] md:-right-12"
+          className="pointer-events-none absolute right-0 -bottom-16 -z-10 size-[28rem] max-w-full opacity-20 md:opacity-40 bg-[radial-gradient(closest-side,var(--blob-3),transparent)] md:-right-12"
         />
         <Reveal className="glass mx-auto max-w-3xl rounded-card p-8 md:p-12">
           {open ? (
-            <DiagnosticWizard />
+            <>
+              {/* El título visible se cambia por el cuestionario; este mantiene el orden de encabezados (h2 → h3). */}
+              <h2 className="sr-only">{diagnostic.title}</h2>
+              <DiagnosticWizard />
+            </>
           ) : (
             <div className="grid justify-items-start gap-5">
               <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] tracking-[-0.035em]">
                 {diagnostic.title}
               </h2>
-              <p className="text-lg text-fg-2">{diagnostic.text}</p>
+              <p className="text-lg text-fg">{diagnostic.text}</p>
               <PillButton size="lg" onClick={() => setOpen(true)}>
                 {diagnostic.cta}
               </PillButton>

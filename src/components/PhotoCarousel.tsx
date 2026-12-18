@@ -40,6 +40,9 @@ export function PhotoCarousel({
   if (reduced) {
     return (
       <ul
+        // tabIndex: sin él, el teclado no puede desplazar la lista; role: Safari quita la semántica de lista con list-none.
+        role="list"
+        tabIndex={0}
         aria-label={label}
         className="mx-auto mt-14 flex max-w-5xl snap-x list-none gap-4 overflow-x-auto p-0 pb-4"
       >

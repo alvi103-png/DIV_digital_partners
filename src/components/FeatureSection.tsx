@@ -54,7 +54,7 @@ export function FeatureSection({
         >
           {stacked ? (
             <>
-              <span className="block text-balance">{title[0]}</span>
+              <span className="block text-balance">{title[0]}</span>{' '}
               <span className="block">{title[1]}</span>
               <span className="mt-[0.2em] block">{mark}</span>
             </>

@@ -65,6 +65,11 @@ const themePairs: [string, string, number][] = [
   ['--text', '--band-b', 4.5],
   ['--text-secondary', '--band-b', 4.5],
   ['--accent', '--band-b', 4.5],
+  // Componentes de interfaz: bordes de campos y opciones (WCAG 1.4.11, 3:1)
+  ['--control-border', '--bg', 3],
+  ['--control-border', '--surface-solid', 3],
+  ['--control-border', '--band-a', 3],
+  ['--control-border', '--band-b', 3],
 ]
 
 const cardPairs: [string, string, number][] = ['plum', 'sun', 'coral', 'lilac'].map(
@@ -99,6 +104,7 @@ describe('tokens obligatorios', () => {
     '--surface-solid',
     '--line',
     '--control',
+    '--control-border',
     '--hover',
     '--glass-border',
     '--glass-edge',
