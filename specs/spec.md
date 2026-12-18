@@ -235,7 +235,7 @@ Si no sale ninguno, se recomienda Páginas web.
 
 - [ ] El nombre aparece como DIV · Digital Partners y no queda ninguna mención a "raíz".
 - [ ] Se muestran los cuatro servicios y no hay menciones a SEO ni marketing.
-- [ ] Todos los botones de contacto llevan al formulario, salvo "Hacer el diagnóstico", que abre el cuestionario. Ninguno promete una agenda o reserva.
+- [ ] Todos los botones de contacto llevan al formulario, salvo "Hacer el diagnóstico" y el botón de la portada, que abren el cuestionario. Ninguno promete una agenda o reserva.
 - [ ] El diagnóstico se completa en móvil y con teclado, y su recomendación solo menciona los cuatro servicios.
 - [ ] Un diagnóstico de prueba llega a las dos socias.
 - [ ] El formulario no se envía sin los tres campos válidos y la privacidad aceptada.

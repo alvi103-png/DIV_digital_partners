@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { sectionIds } from '../../data/content'
 import { useI18n } from '../../i18n/useI18n'
+import { OPEN_DIAGNOSTIC_EVENT } from '../../lib/openDiagnostic'
 import { PillButton } from '../PillLink'
 import { Reveal } from '../Reveal'
 import { DiagnosticWizard } from './DiagnosticWizard'
@@ -9,8 +10,38 @@ import { DiagnosticWizard } from './DiagnosticWizard'
 export function DiagnosticSection() {
   const { diagnostic } = useI18n().m
   const [open, setOpen] = useState(false)
+  const section = useRef<HTMLElement>(null)
+  const isOpen = useRef(false)
+  useEffect(() => {
+    isOpen.current = open
+  }, [open])
+
+  // Otros botones de la web (el de la portada) piden abrir el cuestionario.
+  useEffect(() => {
+    const onRequest = () => {
+      if (!isOpen.current) {
+        // El cuestionario recién abierto se lleva a la vista y enfoca su título solo.
+        setOpen(true)
+        return
+      }
+      // Ya estaba abierto: se vuelve a él sin borrar lo respondido.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      section.current?.scrollIntoView({
+        block: 'start',
+        behavior: reduce ? 'auto' : 'smooth',
+      })
+      section.current?.querySelector<HTMLElement>('h3')?.focus({ preventScroll: true })
+    }
+    window.addEventListener(OPEN_DIAGNOSTIC_EVENT, onRequest)
+    return () => window.removeEventListener(OPEN_DIAGNOSTIC_EVENT, onRequest)
+  }, [])
+
   return (
-    <section id={sectionIds.diagnostic} className="scroll-mt-28 px-4 py-12 md:py-16">
+    <section
+      ref={section}
+      id={sectionIds.diagnostic}
+      className="scroll-mt-28 px-4 py-12 md:py-16"
+    >
       <div className="page-width relative isolate">
         {/*
           Halos de color detrás del cristal. Cada uno es un círculo cuyo degradado
