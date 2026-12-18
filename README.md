@@ -75,7 +75,7 @@ La web está en español (`/`), inglés (`/en/`) y catalán (`/ca/`). Cada idiom
 - **Cambiar un texto:** edítalo en `src/i18n/es.ts`, `en.ts` y `ca.ts`. Los tres cumplen el mismo tipo (`src/i18n/types.ts`): si falta una clave, `npm run typecheck` falla, y `npm test` comprueba que los tres tienen las mismas preguntas, opciones y tarjetas.
 - **Añadir una tarjeta o sección:** su estructura va en `src/data/content.tsx` y su texto en los tres idiomas.
 - **Añadir otro idioma:** añade su código en `src/i18n/locales.ts`, crea su archivo copiando `en.ts` y regístralo en `src/i18n/catalog.ts`.
-- **Al publicar:** construye con `SITE_URL=https://tu-dominio.com npm run build` para que cada página incluya `canonical` y `hreflang`.
+- **Al publicar:** construye con `SITE_URL=https://tu-dominio.com npm run build`. Sin esa variable las páginas salen con `noindex` (para que una dirección de pruebas no se indexe) y sin `canonical`, `hreflang` ni mapa del sitio. Más detalle en [specs/seo.md](specs/seo.md).
 - En desarrollo, abre `http://localhost:5173/en/` o `/ca/`.
 
 ## Cómo trabajamos

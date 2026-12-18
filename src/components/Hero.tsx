@@ -11,6 +11,8 @@ function Chevron() {
       src={symbol}
       alt=""
       aria-hidden="true"
+      width={427}
+      height={546}
       draggable={false}
       className="pointer-events-none absolute top-1/2 -right-[12%] h-[104%] w-auto -translate-y-1/2 opacity-25 sm:-right-[6%] sm:opacity-50 md:-right-[3%] md:h-[88%] md:opacity-100"
     />

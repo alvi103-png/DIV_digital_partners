@@ -27,7 +27,10 @@ export interface FieldErrors {
  * tipo: si falta una clave en uno, TypeScript lo avisa al compilar.
  */
 export interface Messages {
+  /** Título (hasta 60 caracteres) y descripción (70 a 160) que ven los buscadores y quien comparte el enlace. */
   meta: { title: string; description: string }
+  /** Página que se muestra si la dirección no existe (404). */
+  notFound: { title: string; text: string; link: string }
   ui: {
     skipLink: string
     mainNav: string
