@@ -1,5 +1,7 @@
 import symbol from '../assets/logos/simbolo-div.svg'
+import { sectionIds } from '../data/content'
 import { useI18n } from '../i18n/useI18n'
+import { requestDiagnostic } from '../lib/openDiagnostic'
 import { PillLink } from './PillLink'
 
 /** Símbolo "<" de la marca, grande y recortado por los bordes de la tarjeta. */
@@ -27,7 +29,16 @@ export function Hero() {
             {hero.title[0]} <span className="text-accent-from">{hero.title[1]}</span>
           </h1>
           <p className="mt-6 max-w-md text-lg opacity-90">{hero.text}</p>
-          <PillLink href="#contacto" size="lg" className="mt-9">
+          <PillLink
+            // Sin JavaScript sigue siendo un enlace a la sección del diagnóstico.
+            href={`#${sectionIds.diagnostic}`}
+            onClick={(e) => {
+              e.preventDefault()
+              requestDiagnostic()
+            }}
+            size="lg"
+            className="mt-9"
+          >
             {hero.cta}
           </PillLink>
           <p className="mt-5 text-[15px] opacity-80">{hero.note}</p>
