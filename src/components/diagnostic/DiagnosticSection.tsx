@@ -10,7 +10,7 @@ export function DiagnosticSection() {
   const { diagnostic } = useI18n().m
   const [open, setOpen] = useState(false)
   return (
-    <section id={sectionIds.diagnostic} className="scroll-mt-28 px-4 py-16 md:py-24">
+    <section id={sectionIds.diagnostic} className="scroll-mt-28 px-4 py-12 md:py-16">
       <div className="page-width relative isolate">
         {/*
           Halos de color detrás del cristal. Cada uno es un círculo cuyo degradado

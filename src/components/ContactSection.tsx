@@ -6,7 +6,7 @@ import { Reveal } from './Reveal'
 export function ContactSection() {
   const { contact } = useI18n().m
   return (
-    <section id={sectionIds.contact} className="scroll-mt-28 px-4 py-16 md:py-24">
+    <section id={sectionIds.contact} className="scroll-mt-28 px-4 py-12 md:py-16">
       <div className="page-width grid gap-6 md:grid-cols-2">
         <Reveal className="glass flex flex-col justify-center gap-4 rounded-card p-8 md:p-12">
           <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] tracking-[-0.035em]">
