@@ -1,12 +1,13 @@
 import logo from '../assets/logos/div-horizontal-negativo.svg'
-import { brand } from '../data/content'
+import { useI18n } from '../i18n/useI18n'
 
 /** Logo horizontal de DIV con el nombre (versión para fondo oscuro). */
 export function Wordmark({ size = 'md' }: { size?: 'md' | 'lg' }) {
+  const { m } = useI18n()
   return (
     <a
       href="#inicio"
-      aria-label={`${brand.name} ${brand.suffix}, ir al inicio`}
+      aria-label={m.ui.home}
       className="inline-flex min-h-touch w-fit items-center self-center"
     >
       <img

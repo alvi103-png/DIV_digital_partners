@@ -8,6 +8,7 @@ import { PhotoCarousel } from './PhotoCarousel'
 import { PillButton, PillLink } from './PillLink'
 import { Reveal } from './Reveal'
 import { useMotionPaused } from '../hooks/useMotionPaused'
+import { useI18n } from '../i18n/useI18n'
 
 const bandClass = { a: 'bg-band-a', b: 'bg-band-b' }
 
@@ -23,6 +24,7 @@ export function FeatureSection({
   deckLabel,
   photos,
 }: FeatureData) {
+  const { m: msg } = useI18n()
   const mark = (
     <m.span
       className="inline-block align-middle text-accent"
@@ -91,7 +93,7 @@ export function FeatureSection({
       {photos && (
         <PhotoCarousel
           photos={photos}
-          label={`Fotos de ${title.join(' ')}`}
+          label={msg.ui.photosOf(title.join(' '))}
           paused={paused}
         />
       )}
@@ -99,7 +101,7 @@ export function FeatureSection({
         <div className="mt-6 flex justify-center">
           <PillButton variant="secondary" onClick={togglePaused} className="text-sm">
             <Icon name={paused ? 'play' : 'pause'} className="size-4" />
-            {paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+            {paused ? msg.ui.resumeMotion : msg.ui.pauseMotion}
           </PillButton>
         </div>
       )}

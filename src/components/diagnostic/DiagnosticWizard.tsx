@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { diagnostic } from '../../data/content'
-import { diagnosticSteps, TOTAL_STEPS } from '../../data/diagnostic'
+import { TOTAL_STEPS } from '../../data/diagnostic'
+import { useI18n } from '../../i18n/useI18n'
 import { submitDiagnostic } from '../../lib/submitDiagnostic'
 import { emptyAnswers, toggle, validateStep } from '../../lib/ui/diagnostic'
 import type { DiagnosticAnswers, DiagnosticErrors } from '../../lib/ui/diagnostic'
@@ -17,6 +17,8 @@ function scrollToTop(el: HTMLElement | null) {
 }
 
 export function DiagnosticWizard() {
+  const { m } = useI18n()
+  const diagnostic = m.diagnostic
   const uid = useId()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<DiagnosticAnswers>(emptyAnswers)
@@ -34,7 +36,7 @@ export function DiagnosticWizard() {
     scrollToTop(root.current)
   }, [step, done])
 
-  const current = diagnosticSteps[step]
+  const current = diagnostic.steps[step]
   const isLast = step === TOTAL_STEPS - 1
   const errorId = (key: string) => `${uid}-${key}-error`
 
@@ -52,7 +54,7 @@ export function DiagnosticWizard() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
-    const found = validateStep(step, answers)
+    const found = validateStep(step, answers, m)
     setErrors(found)
     if (Object.keys(found).length > 0) {
       focusFirstError(found, form)
@@ -109,7 +111,7 @@ export function DiagnosticWizard() {
         <div className="grid gap-3">
           {/* Anuncia el paso a quien usa lector de pantalla */}
           <p role="status" className="text-[15px] text-fg">
-            Paso {step + 1} de {TOTAL_STEPS}
+            {m.ui.stepOf(step + 1, TOTAL_STEPS)}
           </p>
           <div
             aria-hidden="true"

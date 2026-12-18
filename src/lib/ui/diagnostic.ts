@@ -1,9 +1,11 @@
 /**
  * Lógica del diagnóstico digital: validación por paso, recomendación y resumen.
- * Lógica pura, sin React. Las preguntas salen de src/data/diagnostic.ts.
+ * Lógica pura, sin React. Las preguntas y todos los textos salen del idioma
+ * (src/i18n/<idioma>.ts) y llegan como argumento `m`.
  */
-import { diagnosticGroups, diagnosticSteps, TOTAL_STEPS } from '../../data/diagnostic'
-import type { MultiKey, SingleKey } from '../../data/diagnostic'
+import { TOTAL_STEPS } from '../../data/diagnostic'
+import type { Group, MultiKey, SingleKey } from '../../data/diagnostic'
+import type { Messages } from '../../i18n/types'
 import { EMAIL } from './contactForm'
 
 export interface DiagnosticAnswers
@@ -41,46 +43,53 @@ export function toggle(list: string[], id: string): string[] {
 }
 
 /** Errores del paso `index` (empieza en 0). Vacío si todo está bien. */
-export function validateStep(index: number, a: DiagnosticAnswers): DiagnosticErrors {
+export function validateStep(
+  index: number,
+  a: DiagnosticAnswers,
+  m: Messages,
+): DiagnosticErrors {
+  const t = m.diagnostic.errors
   const errors: DiagnosticErrors = {}
   if (index === TOTAL_STEPS - 1) {
-    if (!a.nombre.trim()) errors.nombre = 'Escribe tu nombre.'
-    if (!a.email.trim()) errors.email = 'Escribe tu correo electrónico.'
-    else if (!EMAIL.test(a.email.trim()))
-      errors.email = 'Revisa el correo: debe tener el formato nombre@dominio.com.'
-    if (!a.privacidad)
-      errors.privacidad = 'Para continuar, acepta el aviso de privacidad.'
+    if (!a.nombre.trim()) errors.nombre = t.nombre
+    if (!a.email.trim()) errors.email = t.email
+    else if (!EMAIL.test(a.email.trim())) errors.email = t.emailFormat
+    if (!a.privacidad) errors.privacidad = t.privacidad
     return errors
   }
-  for (const g of diagnosticSteps[index]?.groups ?? []) {
+  for (const g of m.diagnostic.steps[index]?.groups ?? []) {
     if (!g.required) continue
     if (g.multi) {
-      if (a[g.key].length === 0)
-        errors[g.key] = 'Marca al menos una opción para continuar.'
+      if (a[g.key].length === 0) errors[g.key] = t.pickAtLeastOne
     } else if (!a[g.key]) {
-      errors[g.key] = `Elige una opción en «${g.legend}» para continuar.`
+      errors[g.key] = t.pickOne(g.legend)
     }
   }
   return errors
 }
 
+function groupsOf(m: Messages): Group[] {
+  return m.diagnostic.steps.flatMap((step) => step.groups)
+}
+
 /** Etiqueta visible de una opción a partir de su clave e id. */
-export function labelOf(key: SingleKey | MultiKey, id: string): string {
+export function labelOf(key: SingleKey | MultiKey, id: string, m: Messages): string {
   return (
-    diagnosticGroups.find((g) => g.key === key)?.options.find((o) => o.id === id)
-      ?.label ?? ''
+    groupsOf(m)
+      .find((g) => g.key === key)
+      ?.options.find((o) => o.id === id)?.label ?? ''
   )
 }
 
-function labelsOf(key: MultiKey, ids: string[]): string[] {
-  return ids.map((id) => labelOf(key, id)).filter(Boolean)
+function labelsOf(key: MultiKey, ids: string[], m: Messages): string[] {
+  return ids.map((id) => labelOf(key, id, m)).filter(Boolean)
 }
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 
-function joinList(items: string[]): string {
+function joinList(items: string[], and: string): string {
   if (items.length <= 1) return items.join('')
-  return `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`
+  return `${items.slice(0, -1).join(', ')} ${and} ${items[items.length - 1]}`
 }
 
 /** Ids de los servicios. Coinciden con las tarjetas de `features` en content.tsx. */
@@ -92,99 +101,70 @@ export interface Recommendation {
   why: string
 }
 
-type Reason = (a: DiagnosticAnswers) => string | undefined
+type Reason = (a: DiagnosticAnswers, m: Messages) => string | undefined
 
 const has = (list: string[], ...ids: string[]) => ids.some((id) => list.includes(id))
 
 const reasons: Record<ServiceId, Reason[]> = {
   web: [
-    (a) =>
-      has(a.situacion, 'sin-web')
-        ? 'Todavía no tienes web: crearla es el primer paso para que te encuentren y te conozcan.'
-        : undefined,
-    (a) =>
-      has(a.situacion, 'web-mejorable')
-        ? 'Tienes web pero no te convence: la mejoramos para que sea rápida y fácil de actualizar.'
-        : undefined,
-    (a) =>
-      has(a.situacion, 'web-mas')
-        ? 'Tu web funciona y quieres crecer: la ampliamos y la ajustamos a lo que buscas.'
-        : undefined,
-    (a) =>
+    (a, m) => (has(a.situacion, 'sin-web') ? m.diagnostic.reasons.webSinWeb : undefined),
+    (a, m) =>
+      has(a.situacion, 'web-mejorable') ? m.diagnostic.reasons.webMejorable : undefined,
+    (a, m) => (has(a.situacion, 'web-mas') ? m.diagnostic.reasons.webCrecer : undefined),
+    (a, m) =>
       has(a.objetivos, 'google') && has(a.objetivos, 'clientes')
-        ? 'Quieres que te encuentren en Google y conseguir más clientes: una web clara es la base.'
+        ? m.diagnostic.reasons.webGoogleClientes
         : undefined,
-    (a) =>
-      has(a.objetivos, 'google')
-        ? 'Quieres que te encuentren en Google: una web rápida y bien hecha es el primer paso.'
-        : undefined,
-    (a) =>
-      has(a.objetivos, 'clientes')
-        ? 'Quieres conseguir más clientes: una web clara hace que te conozcan y te contacten con facilidad.'
-        : undefined,
+    (a, m) => (has(a.objetivos, 'google') ? m.diagnostic.reasons.webGoogle : undefined),
+    (a, m) =>
+      has(a.objetivos, 'clientes') ? m.diagnostic.reasons.webClientes : undefined,
   ],
   automatizaciones: [
-    (a) => {
+    (a, m) => {
       if (a.tareas.length === 0) return undefined
-      const horas = a.horas
-        ? ` Calculas ${lower(labelOf('horas', a.horas))} a la semana.`
-        : ''
-      const lista = joinList(labelsOf('tareas', a.tareas).map(lower))
-      return `Has marcado ${lista} entre lo que más tiempo te roba: se puede dejar en manos de una automatización.${horas}`
+      const r = m.diagnostic.reasons
+      const hours = a.horas ? r.autoHoras(lower(labelOf('horas', a.horas, m))) : ''
+      const list = joinList(
+        labelsOf('tareas', a.tareas, m).map(lower),
+        m.diagnostic.listAnd,
+      )
+      return r.autoTareas(list, hours)
     },
-    (a) =>
-      has(a.objetivos, 'tiempo')
-        ? 'Quieres ahorrar tiempo en tareas repetitivas: una automatización las hace por ti.'
-        : undefined,
-    (a) =>
-      has(a.objetivos, 'reservas')
-        ? 'Quieres gestionar reservas o citas sin hacerlo a mano: podemos automatizar los avisos y las respuestas.'
-        : undefined,
-    (a) =>
+    (a, m) => (has(a.objetivos, 'tiempo') ? m.diagnostic.reasons.autoTiempo : undefined),
+    (a, m) =>
+      has(a.objetivos, 'reservas') ? m.diagnostic.reasons.autoReservas : undefined,
+    (a, m) =>
       has(a.situacion, 'herramientas')
-        ? 'Usas muchas herramientas sueltas: las conectamos para que compartan los datos sin copiar y pegar.'
+        ? m.diagnostic.reasons.autoHerramientas
         : undefined,
   ],
   'dia-a-dia': [
-    (a) =>
-      has(a.objetivos, 'datos')
-        ? 'Quieres ordenar tus clientes y datos: una solución a medida los reúne en un solo sitio.'
-        : undefined,
-    (a) =>
-      has(a.objetivos, 'app')
-        ? 'Quieres una app para tus clientes: lo vemos contigo y la hacemos a medida.'
-        : undefined,
-    (a) => {
+    (a, m) => (has(a.objetivos, 'datos') ? m.diagnostic.reasons.diaDatos : undefined),
+    (a, m) => (has(a.objetivos, 'app') ? m.diagnostic.reasons.diaApp : undefined),
+    (a, m) => {
       const ids = a.tareas.filter((t) => t === 'facturas' || t === 'seguimiento')
       if (ids.length === 0) return undefined
-      const lista = joinList(labelsOf('tareas', ids).map(lower))
-      return `Te quitan tiempo ${lista}: una solución a tu medida lo simplifica.`
+      const list = joinList(labelsOf('tareas', ids, m).map(lower), m.diagnostic.listAnd)
+      return m.diagnostic.reasons.diaFacturas(list)
     },
   ],
   ia: [
-    (a) =>
-      has(a.objetivos, 'ia')
-        ? 'Quieres usar IA en tu negocio: un asistente puede atender y responder dudas por ti.'
-        : undefined,
-    (a) =>
-      has(a.tareas, 'mensajes')
-        ? 'Responder emails y WhatsApp te roba tiempo: un asistente puede contestar las dudas más habituales.'
-        : undefined,
+    (a, m) => (has(a.objetivos, 'ia') ? m.diagnostic.reasons.iaQuiere : undefined),
+    (a, m) => (has(a.tareas, 'mensajes') ? m.diagnostic.reasons.iaMensajes : undefined),
   ],
 }
-
-const FALLBACK =
-  'Es un buen punto de partida: una web clara que cuente lo que haces y facilite que te contacten.'
 
 const order: ServiceId[] = ['web', 'automatizaciones', 'dia-a-dia', 'ia']
 
 /** Servicios que encajan con las respuestas, siempre en el orden del catálogo. */
-export function recommend(a: DiagnosticAnswers): Recommendation[] {
+export function recommend(a: DiagnosticAnswers, m: Messages): Recommendation[] {
   const found = order.flatMap((service) => {
-    const why = reasons[service].map((r) => r(a)).find(Boolean)
+    const why = reasons[service].map((r) => r(a, m)).find(Boolean)
     return why ? [{ service, why }] : []
   })
-  return found.length > 0 ? found : [{ service: 'web', why: FALLBACK }]
+  return found.length > 0
+    ? found
+    : [{ service: 'web', why: m.diagnostic.reasons.fallback }]
 }
 
 export interface SummaryRow {
@@ -193,24 +173,22 @@ export interface SummaryRow {
 }
 
 /** Resumen legible de las respuestas, sin filas vacías. */
-export function summarize(a: DiagnosticAnswers): SummaryRow[] {
+export function summarize(a: DiagnosticAnswers, m: Messages): SummaryRow[] {
+  const l = m.diagnostic.summaryLabels
   const rows: SummaryRow[] = [
-    { label: 'Tipo de negocio', value: labelOf('tipo', a.tipo) },
-    { label: 'Sector', value: labelOf('sector', a.sector) },
-    { label: 'Situación digital', value: labelsOf('situacion', a.situacion).join(', ') },
-    { label: 'Quieres conseguir', value: labelsOf('objetivos', a.objetivos).join(', ') },
-    {
-      label: 'Tareas que te roban tiempo',
-      value: labelsOf('tareas', a.tareas).join(', '),
-    },
-    { label: 'Horas a la semana', value: labelOf('horas', a.horas) },
-    { label: 'Plazo', value: labelOf('plazo', a.plazo) },
-    { label: 'Presupuesto', value: labelOf('presupuesto', a.presupuesto) },
-    { label: 'Nombre', value: a.nombre.trim() },
-    { label: 'Email', value: a.email.trim() },
-    { label: 'Negocio o web', value: a.negocio.trim() },
-    { label: 'Teléfono', value: a.telefono.trim() },
-    { label: 'Algo más', value: a.notas.trim() },
+    { label: l.tipo, value: labelOf('tipo', a.tipo, m) },
+    { label: l.sector, value: labelOf('sector', a.sector, m) },
+    { label: l.situacion, value: labelsOf('situacion', a.situacion, m).join(', ') },
+    { label: l.objetivos, value: labelsOf('objetivos', a.objetivos, m).join(', ') },
+    { label: l.tareas, value: labelsOf('tareas', a.tareas, m).join(', ') },
+    { label: l.horas, value: labelOf('horas', a.horas, m) },
+    { label: l.plazo, value: labelOf('plazo', a.plazo, m) },
+    { label: l.presupuesto, value: labelOf('presupuesto', a.presupuesto, m) },
+    { label: l.nombre, value: a.nombre.trim() },
+    { label: l.email, value: a.email.trim() },
+    { label: l.negocio, value: a.negocio.trim() },
+    { label: l.telefono, value: a.telefono.trim() },
+    { label: l.notas, value: a.notas.trim() },
   ]
   return rows.filter((r) => r.value)
 }

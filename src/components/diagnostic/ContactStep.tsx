@@ -1,5 +1,5 @@
 import type { DiagnosticAnswers, DiagnosticErrors } from '../../lib/ui/diagnostic'
-import { contact, diagnostic } from '../../data/content'
+import { useI18n } from '../../i18n/useI18n'
 
 const control =
   'min-h-touch w-full rounded-control border border-control-border bg-control px-4 py-3 text-base text-fg aria-[invalid=true]:border-info'
@@ -16,7 +16,6 @@ interface ContactStepProps {
 
 interface FieldDef {
   key: TextKey
-  label: string
   required?: boolean
   type?: string
   autoComplete?: string
@@ -24,11 +23,11 @@ interface FieldDef {
 }
 
 const fields: FieldDef[] = [
-  { key: 'nombre', label: 'Nombre', required: true, autoComplete: 'name' },
-  { key: 'email', label: 'Email', required: true, type: 'email', autoComplete: 'email' },
-  { key: 'negocio', label: 'Nombre del negocio o web', autoComplete: 'organization' },
-  { key: 'telefono', label: 'Teléfono', type: 'tel', autoComplete: 'tel' },
-  { key: 'notas', label: '¿Algo más que debamos saber?', multiline: true },
+  { key: 'nombre', required: true, autoComplete: 'name' },
+  { key: 'email', required: true, type: 'email', autoComplete: 'email' },
+  { key: 'negocio', autoComplete: 'organization' },
+  { key: 'telefono', type: 'tel', autoComplete: 'tel' },
+  { key: 'notas', multiline: true },
 ]
 
 /** Último paso: datos de contacto y aceptación del aviso de privacidad. */
@@ -39,10 +38,11 @@ export function ContactStep({
   onText,
   onPrivacy,
 }: ContactStepProps) {
+  const { m } = useI18n()
   const errorId = (key: string) => `${idPrefix}-${key}-error`
   return (
     <div className="grid gap-4">
-      <p className="text-[15px] text-fg-2">{diagnostic.requiredNote}</p>
+      <p className="text-[15px] text-fg-2">{m.diagnostic.requiredNote}</p>
       {fields.map((f) => {
         const error = errors[f.key]
         const shared = {
@@ -57,7 +57,7 @@ export function ContactStep({
         return (
           <div key={f.key} className="grid gap-1.5 text-[15px]">
             <label htmlFor={`${idPrefix}-${f.key}`}>
-              {f.label}
+              {m.diagnostic.contactFields[f.key]}
               {f.required && <span aria-hidden="true"> *</span>}
             </label>
             {f.multiline ? (
@@ -91,7 +91,7 @@ export function ContactStep({
             className="mt-px size-6 accent-accent"
           />
           <span>
-            {contact.form.privacy} <span aria-hidden="true">*</span>
+            {m.contact.form.privacy} <span aria-hidden="true">*</span>
           </span>
         </label>
         {errors.privacidad && (

@@ -1,7 +1,9 @@
 /*
- * Todo el contenido de la web sale de este archivo. Los textos son los
- * aprobados en specs/spec.md: para cambiar un texto, un servicio o un paso,
- * edita aquí (y su ilustración en components/illustrations.tsx).
+ * Estructura de la web: qué secciones hay, en qué orden, con qué color, foto o
+ * ilustración. Los textos NO están aquí: están en src/i18n/<idioma>.ts. Para
+ * cambiar un texto, edítalo en los tres idiomas; para añadir una tarjeta o una
+ * sección, añádela aquí y su texto en los tres idiomas (TypeScript avisa si
+ * falta alguno). Las ilustraciones están en components/illustrations.tsx.
  */
 import type { ComponentType } from 'react'
 import vivianaImg from '../assets/fotos/web/viviana_linkedin.jpg'
@@ -20,6 +22,7 @@ import {
   ProposeIllustration,
   WebIllustration,
 } from '../components/illustrations'
+import type { Messages } from '../i18n/types'
 
 export type Tone = 'plum' | 'sun' | 'coral' | 'lilac'
 
@@ -51,199 +54,95 @@ export interface FeatureData {
   photos?: CarouselPhoto[]
 }
 
-export const brand = { name: 'DIV', suffix: 'Digital Partners' }
-
 export interface NavLink {
-  label: string
-  /** Sin enlace, se muestra como texto. */
-  href?: string
+  id: keyof Messages['nav']
+  href: string
 }
 
+/** Enlaces de la barra y del pie. El texto de cada uno está en `m.nav`. */
 export const navLinks: NavLink[] = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Proceso', href: '#proceso' },
-  { label: 'Nosotras', href: '#nosotras' },
-  { label: 'Contacto', href: '#contacto' },
+  { id: 'servicios', href: '#servicios' },
+  { id: 'proceso', href: '#proceso' },
+  { id: 'nosotras', href: '#nosotras' },
+  { id: 'contacto', href: '#contacto' },
 ]
 
-export const hero = {
-  /** Cada frase va en su línea; la segunda lleva el color de acento. */
-  title: ['Ideas diferentes.', 'Soluciones reales.'],
-  text: 'Páginas web, automatizaciones e inteligencia artificial para negocios que quieren crecer sin complicarse.',
-  cta: { label: 'Cuéntanos tu proyecto', href: '#contacto' },
-  note: 'Te escribimos en menos de 24 horas hábiles.',
-} as const
-
-export const audience = {
-  title: 'Para quién trabajamos',
-  items: ['Pymes', 'Autónomos', 'España', 'Latinoamérica', 'Trabajo en remoto'],
-}
-
-const teamPhotos: CarouselPhoto[] = [
-  {
-    src: vivianaImg,
-    alt: 'Viviana sonriendo frente a un muro de plantas',
-    focus: '50% 30%',
-  },
-  { src: juntasImg, alt: 'Viviana y Damaris en el Hackbarna', focus: '50% 30%' },
-  {
-    src: damarisImg,
-    alt: 'Damaris sonriendo con la playa de Barcelona de fondo',
-    focus: '47% 30%',
-  },
-  {
-    src: buildingImg,
-    alt: 'Viviana y Damaris trabajando con sus portátiles en un hackathon',
-    focus: '50% 30%',
-  },
-  {
-    src: hackmeridianImg,
-    alt: 'Damaris y Viviana en el Meridian 2026 de Lisboa',
-    focus: '50% 55%',
-  },
+/** Fotos del equipo. El texto alternativo de cada una está en `m.teamPhotoAlts`, en el mismo orden. */
+const teamPhotos: Omit<CarouselPhoto, 'alt'>[] = [
+  { src: vivianaImg, focus: '50% 30%' },
+  { src: juntasImg, focus: '50% 30%' },
+  { src: damarisImg, focus: '47% 30%' },
+  { src: buildingImg, focus: '50% 30%' },
+  { src: hackmeridianImg, focus: '50% 55%' },
 ]
 
-const contactCta = 'Cuéntanos tu proyecto'
+interface CardStructure {
+  id: string
+  tone: Tone
+  media: ComponentType
+}
 
-export const features: FeatureData[] = [
-  {
-    id: 'servicios',
-    title: ['Todo lo digital de tu negocio', 'en un solo lugar'],
-    stacked: true,
-    text: 'Elige un servicio o combínalos. Todos están pensados para funcionar juntos.',
-    cta: contactCta,
-    deckLabel: 'Servicios de DIV',
-    cards: [
-      {
-        id: 'web',
-        title: ['Páginas web'],
-        text: 'Creamos tu web o mejoramos la que ya tienes, para que sea rápida y fácil de actualizar.',
-        tone: 'plum',
-        media: WebIllustration,
-      },
-      {
-        id: 'automatizaciones',
-        title: ['Automatizaciones'],
-        text: 'Menos tareas repetidas: llega un formulario, se guarda en tu lista de clientes y sale la respuesta por WhatsApp.',
-        tone: 'sun',
-        media: AutomationIllustration,
-      },
-      {
-        id: 'dia-a-dia',
-        title: ['Soluciones para', 'el día a día'],
-        text: 'Soluciones digitales a medida para simplificar la gestión de tu negocio.',
-        tone: 'coral',
-        media: EverydayIllustration,
-      },
-      {
-        id: 'ia',
-        title: ['Inteligencia', 'artificial'],
-        text: 'Un asistente que atiende por ti, responde dudas y propone horarios a tus clientes.',
-        tone: 'lilac',
-        media: AssistantIllustration,
-      },
-    ],
-  },
-  {
-    id: 'proceso',
-    title: ['Cuatro pasos', 'Sin sorpresas'],
-    stacked: true,
-    band: 'a',
-    cta: contactCta,
-    deckLabel: 'Proceso de trabajo',
-    cards: [
-      {
-        id: 'escuchamos',
-        title: ['1. Escuchamos'],
-        text: 'Una llamada para entender tu negocio y tus metas.',
-        tone: 'sun',
-        media: ListenIllustration,
-      },
-      {
-        id: 'proponemos',
-        title: ['2. Proponemos'],
-        text: 'Solución, tiempos y precio claros desde el inicio.',
-        tone: 'plum',
-        media: ProposeIllustration,
-      },
-      {
-        id: 'construimos',
-        title: ['3. Construimos'],
-        text: 'Avances semanales que puedes ver y comentar.',
-        tone: 'lilac',
-        media: BuildIllustration,
-      },
-      {
-        id: 'crecemos',
-        title: ['4. Crecemos'],
-        text: 'Medimos, ajustamos y seguimos a tu lado.',
-        tone: 'coral',
-        media: GrowIllustration,
-      },
-    ],
-  },
-  {
-    id: 'nosotras',
-    title: ['Viviana', 'Damaris'],
-    swapNames: true,
-    band: 'b',
-    text: 'Dos socias que unen diseño, tecnología y estrategia.',
-    cta: contactCta,
-    photos: teamPhotos,
-  },
+const serviceCards: CardStructure[] = [
+  { id: 'web', tone: 'plum', media: WebIllustration },
+  { id: 'automatizaciones', tone: 'sun', media: AutomationIllustration },
+  { id: 'dia-a-dia', tone: 'coral', media: EverydayIllustration },
+  { id: 'ia', tone: 'lilac', media: AssistantIllustration },
 ]
 
-export const highlight = {
-  plain: 'Hablamos claro y construimos',
-  accent: 'soluciones que de verdad usas.',
+const processCards: CardStructure[] = [
+  { id: 'escuchamos', tone: 'sun', media: ListenIllustration },
+  { id: 'proponemos', tone: 'plum', media: ProposeIllustration },
+  { id: 'construimos', tone: 'lilac', media: BuildIllustration },
+  { id: 'crecemos', tone: 'coral', media: GrowIllustration },
+]
+
+function buildCards(
+  structure: CardStructure[],
+  texts: NonNullable<Messages['features']['servicios']['cards']>,
+): DeckCard[] {
+  return structure.map(({ id, tone, media }) => ({
+    id,
+    tone,
+    media,
+    title: texts[id].title,
+    text: texts[id].text,
+  }))
 }
 
-/** Diagnóstico digital. Las preguntas están en data/diagnostic.ts. */
-export const diagnostic = {
-  id: 'diagnostico',
-  title: '¿No sabes por dónde empezar? Empecemos por escucharte.',
-  text: 'Responde 6 preguntas sencillas sobre tu negocio y te diremos qué te conviene más. Sin tecnicismos y sin compromiso.',
-  cta: 'Hacer el diagnóstico',
-  back: 'Atrás',
-  next: 'Siguiente',
-  finish: 'Ver mi punto de partida',
-  restart: 'Volver a empezar',
-  requiredNote: 'Los campos con * son obligatorios.',
-  result: {
-    title: (name: string) => `Gracias, ${name}. Este es tu punto de partida.`,
-    recommendations: 'Lo que te recomendamos',
-    summary: 'Lo que nos has contado',
-    closing: 'Te escribimos en menos de 24 horas hábiles.',
-    // Hasta que se conecte el envío (T17), la pantalla final avisa de que no se envía nada.
-    notConnected:
-      'Esta versión todavía no envía tus respuestas: el envío se conectará cuando DIV tenga su correo propio.',
-    sendError: 'No pudimos enviar tus respuestas. Inténtalo de nuevo en unos minutos.',
-  },
+/** Las tres secciones con título, ya con los textos del idioma. */
+export function buildFeatures(m: Messages): FeatureData[] {
+  const { servicios, proceso, nosotras } = m.features
+  const cta = m.ui.contactCta
+  return [
+    {
+      id: 'servicios',
+      title: servicios.title,
+      stacked: true,
+      text: servicios.text,
+      cta,
+      deckLabel: servicios.deckLabel,
+      cards: buildCards(serviceCards, servicios.cards!),
+    },
+    {
+      id: 'proceso',
+      title: proceso.title,
+      stacked: true,
+      band: 'a',
+      cta,
+      deckLabel: proceso.deckLabel,
+      cards: buildCards(processCards, proceso.cards!),
+    },
+    {
+      id: 'nosotras',
+      title: nosotras.title,
+      swapNames: true,
+      band: 'b',
+      text: nosotras.text,
+      cta,
+      photos: teamPhotos.map((photo, i) => ({ ...photo, alt: m.teamPhotoAlts[i] })),
+    },
+  ]
 }
 
-export const contact = {
-  id: 'contacto',
-  intro: {
-    title: 'Empieza por contarnos qué necesitas',
-    text: 'Te escribimos en menos de 24 horas hábiles.',
-  },
-  form: {
-    title: '¿Hablamos de tu proyecto?',
-    submit: 'Quiero que me contacten',
-    privacy: 'Acepto el aviso de privacidad (pendiente de redactar)',
-    // Hasta que haya dominio y correo, el formulario no envía nada.
-    notConnected:
-      'Gracias. Esta versión todavía no envía mensajes: el envío se conectará cuando DIV tenga su correo propio.',
-  },
-}
-
-export const footer: {
-  copyright: string
-  columns: { title: string; links: NavLink[] }[]
-} = {
-  copyright: '© 2026 DIV · Digital Partners',
-  columns: [
-    { title: 'Secciones', links: navLinks },
-    { title: 'Legal', links: [{ label: 'Aviso de privacidad (pendiente)' }] },
-  ],
-}
+/** Identificadores de las secciones que llevan anclas (no se traducen: son parte de la dirección). */
+export const sectionIds = { diagnostic: 'diagnostico', contact: 'contacto' } as const

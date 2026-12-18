@@ -1,3 +1,5 @@
+import { useI18n } from '../../i18n/useI18n'
+
 interface Props {
   ids: string[]
   active: number
@@ -7,6 +9,7 @@ interface Props {
 
 /** Puntos de navegación: el activo es ancho y de color acento. Cada botón mide 44 px. */
 export function DeckDots({ ids, active, hidden, onSelect }: Props) {
+  const { m } = useI18n()
   return (
     <div
       className={`mt-4 flex items-center justify-center transition-opacity ${hidden ? 'invisible opacity-0' : ''}`}
@@ -16,7 +19,7 @@ export function DeckDots({ ids, active, hidden, onSelect }: Props) {
           key={id}
           type="button"
           tabIndex={hidden ? -1 : 0}
-          aria-label={`Ir a la tarjeta ${i + 1} de ${ids.length}`}
+          aria-label={m.ui.dotLabel(i + 1, ids.length)}
           aria-current={i === active ? 'true' : undefined}
           onClick={() => onSelect(i)}
           className="group grid h-touch min-w-touch cursor-pointer place-items-center"

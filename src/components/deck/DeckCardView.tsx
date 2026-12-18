@@ -2,6 +2,7 @@ import { animate, m, useMotionValue } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import type { DeckCard, Tone } from '../../data/content'
 import { STAGGER } from '../../hooks/useDeck'
+import { useI18n } from '../../i18n/useI18n'
 import type { Flight } from '../../hooks/useDeck'
 import { CARD_ASPECT, THROW_OFFSET, throwDirection } from '../../lib/ui/deck'
 import { BrandMark } from '../Icon'
@@ -51,6 +52,7 @@ export function DeckCardView({
   onFlown,
   onThrow,
 }: Props) {
+  const { m: msg } = useI18n()
   const spread = row !== null
   const isFront = depth === 0
   const flying = flight?.index === index
@@ -101,8 +103,8 @@ export function DeckCardView({
   return (
     <m.div
       role="group"
-      aria-roledescription="tarjeta"
-      aria-label={`${index + 1} de ${total}: ${card.title.join(' ')}`}
+      aria-roledescription={msg.ui.cardRole}
+      aria-label={msg.ui.cardLabel(index + 1, total, card.title.join(' '))}
       aria-hidden={isFront || spread ? undefined : true}
       initial={{ opacity: 0, scale: 0.8, filter: 'brightness(1)', boxShadow: SHADOW }}
       animate={

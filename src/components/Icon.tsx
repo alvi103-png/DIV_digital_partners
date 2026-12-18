@@ -21,6 +21,13 @@ const paths: Record<string, ReactNode> = {
       <rect width="4" height="16" x="14" y="4" rx="1" />
     </>
   ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
+    </>
+  ),
+  check: <path d="M20 6 9 17l-5-5" />,
   play: <polygon points="6 3 20 12 6 21 6 3" />,
   'arrow-up': <path d="m5 12 7-7 7 7M12 19V5" />,
   'arrow-up-right': <path d="M7 7h10v10M7 17 17 7" />,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { diagnosticSteps, TOTAL_STEPS } from '../../data/diagnostic'
+import { TOTAL_STEPS } from '../../data/diagnostic'
+import { es } from '../../i18n/es'
 import { emptyAnswers, recommend, summarize, toggle, validateStep } from './diagnostic'
 import type { DiagnosticAnswers, ServiceId } from './diagnostic'
 
@@ -12,7 +13,7 @@ const base: DiagnosticAnswers = {
 }
 
 const services = (a: Partial<DiagnosticAnswers>): ServiceId[] =>
-  recommend({ ...base, ...a }).map((r) => r.service)
+  recommend({ ...base, ...a }, es).map((r) => r.service)
 
 describe('toggle', () => {
   it('marca y desmarca sin modificar la lista original', () => {
@@ -25,50 +26,61 @@ describe('toggle', () => {
 
 describe('validateStep', () => {
   it('el paso 1 exige tipo y sector', () => {
-    expect(Object.keys(validateStep(0, emptyAnswers))).toEqual(['tipo', 'sector'])
-    expect(validateStep(0, base)).toEqual({})
+    expect(Object.keys(validateStep(0, emptyAnswers, es))).toEqual(['tipo', 'sector'])
+    expect(validateStep(0, base, es)).toEqual({})
   })
   it('el paso 2 exige la situación', () => {
-    expect(validateStep(1, emptyAnswers).situacion).toMatch(/al menos una/)
-    expect(validateStep(1, { ...base, situacion: ['sin-web'] })).toEqual({})
+    expect(validateStep(1, emptyAnswers, es).situacion).toMatch(/al menos una/)
+    expect(validateStep(1, { ...base, situacion: ['sin-web'] }, es)).toEqual({})
   })
   it('el paso 3 exige al menos un objetivo', () => {
-    expect(validateStep(2, emptyAnswers).objetivos).toMatch(/al menos una/)
-    expect(validateStep(2, { ...base, objetivos: ['ia'] })).toEqual({})
+    expect(validateStep(2, emptyAnswers, es).objetivos).toMatch(/al menos una/)
+    expect(validateStep(2, { ...base, objetivos: ['ia'] }, es)).toEqual({})
   })
   it('el paso 4 es opcional', () => {
-    expect(validateStep(3, emptyAnswers)).toEqual({})
+    expect(validateStep(3, emptyAnswers, es)).toEqual({})
   })
   it('el paso 5 exige plazo y presupuesto', () => {
-    expect(Object.keys(validateStep(4, emptyAnswers))).toEqual(['plazo', 'presupuesto'])
-    expect(validateStep(4, base)).toEqual({})
+    expect(Object.keys(validateStep(4, emptyAnswers, es))).toEqual([
+      'plazo',
+      'presupuesto',
+    ])
+    expect(validateStep(4, base, es)).toEqual({})
   })
   it('el paso 6 exige nombre, email válido y privacidad; el resto es opcional', () => {
     const last = TOTAL_STEPS - 1
-    expect(Object.keys(validateStep(last, emptyAnswers))).toEqual([
+    expect(Object.keys(validateStep(last, emptyAnswers, es))).toEqual([
       'nombre',
       'email',
       'privacidad',
     ])
     expect(
-      validateStep(last, {
-        ...base,
-        nombre: 'Ana',
-        email: 'ana@correo',
-        privacidad: true,
-      }).email,
+      validateStep(
+        last,
+        {
+          ...base,
+          nombre: 'Ana',
+          email: 'ana@correo',
+          privacidad: true,
+        },
+        es,
+      ).email,
     ).toMatch(/formato/)
     expect(
-      validateStep(last, {
-        ...base,
-        nombre: 'Ana',
-        email: 'ana@correo.es',
-        privacidad: true,
-      }),
+      validateStep(
+        last,
+        {
+          ...base,
+          nombre: 'Ana',
+          email: 'ana@correo.es',
+          privacidad: true,
+        },
+        es,
+      ),
     ).toEqual({})
   })
   it('no valida nada fuera de rango', () => {
-    expect(validateStep(99, emptyAnswers)).toEqual({})
+    expect(validateStep(99, emptyAnswers, es)).toEqual({})
   })
 })
 
@@ -117,16 +129,19 @@ describe('recommend', () => {
     ).toEqual(['web', 'automatizaciones', 'dia-a-dia', 'ia'])
   })
   it('si no sale ninguna, recomienda Páginas web', () => {
-    const result = recommend(base)
+    const result = recommend(base, es)
     expect(result.map((r) => r.service)).toEqual(['web'])
     expect(result[0]?.why).toBeTruthy()
   })
   it('cada recomendación lleva una frase que cita lo respondido', () => {
-    const [auto] = recommend({
-      ...base,
-      tareas: ['mensajes', 'copiar'],
-      horas: 'mas-10',
-    })
+    const [auto] = recommend(
+      {
+        ...base,
+        tareas: ['mensajes', 'copiar'],
+        horas: 'mas-10',
+      },
+      es,
+    )
     expect(auto?.why).toContain('responder emails y WhatsApp y pasar datos')
     expect(auto?.why).toContain('más de 10 h')
   })
@@ -139,8 +154,8 @@ describe('recommend', () => {
         tareas: ['facturas', 'seguimiento', 'mensajes', 'redes'],
       },
       {},
-    ].flatMap((a) => recommend({ ...base, ...a }).map((r) => r.why))
-    const options = diagnosticSteps.flatMap((s) =>
+    ].flatMap((a) => recommend({ ...base, ...a }, es).map((r) => r.why))
+    const options = es.diagnostic.steps.flatMap((s) =>
       s.groups.flatMap((g) => g.options.map((o) => o.label)),
     )
     for (const text of [...all, ...options])
@@ -150,13 +165,16 @@ describe('recommend', () => {
 
 describe('summarize', () => {
   it('usa las etiquetas legibles y omite lo vacío', () => {
-    const rows = summarize({
-      ...base,
-      situacion: ['sin-web'],
-      objetivos: ['google', 'ia'],
-      nombre: ' Ana ',
-      email: 'ana@correo.es',
-    })
+    const rows = summarize(
+      {
+        ...base,
+        situacion: ['sin-web'],
+        objetivos: ['google', 'ia'],
+        nombre: ' Ana ',
+        email: 'ana@correo.es',
+      },
+      es,
+    )
     const get = (label: string) => rows.find((r) => r.label === label)?.value
     expect(get('Tipo de negocio')).toBe('Pyme')
     expect(get('Quieres conseguir')).toBe(
