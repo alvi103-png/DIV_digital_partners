@@ -23,7 +23,7 @@ export function DeckDots({ ids, active, hidden, onSelect }: Props) {
         >
           <span
             className={`block h-2.5 rounded-full transition-all duration-300 ${
-              i === active ? 'w-8 bg-accent' : 'w-2.5 bg-fg/30 group-hover:bg-fg/60'
+              i === active ? 'w-8 bg-accent' : 'w-2.5 bg-control-border group-hover:bg-fg'
             }`}
           />
         </button>

@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
-import { contact } from '../data/content'
+import { contact, diagnostic } from '../data/content'
 import { validateContact } from '../lib/ui/contactForm'
 import type { ContactErrors, ContactValues } from '../lib/ui/contactForm'
 import { PillButton } from './PillLink'
@@ -8,7 +8,7 @@ import { PillButton } from './PillLink'
 const initial: ContactValues = { nombre: '', email: '', mensaje: '', privacidad: false }
 
 const control =
-  'min-h-touch w-full rounded-control border border-line bg-control px-4 py-3 text-base text-fg aria-[invalid=true]:border-info'
+  'min-h-touch w-full rounded-control border border-control-border bg-control px-4 py-3 text-base text-fg aria-[invalid=true]:border-info'
 
 interface FieldProps {
   name: 'nombre' | 'email' | 'mensaje'
@@ -16,6 +16,7 @@ interface FieldProps {
   value: string
   error?: string
   errorId: string
+  inputId: string
   onChange: (value: string) => void
   type?: string
   autoComplete?: string
@@ -29,20 +30,26 @@ function Field({
   value,
   error,
   errorId,
+  inputId,
   onChange,
   multiline,
   ...input
 }: FieldProps) {
   const shared = {
+    id: inputId,
     name,
+    'aria-required': true,
     value,
     'aria-invalid': !!error,
     'aria-describedby': error ? errorId : undefined,
     onChange: (e: { target: { value: string } }) => onChange(e.target.value),
   }
   return (
-    <label className="grid gap-1.5 text-[15px]">
-      {label}
+    <div className="grid gap-1.5 text-[15px]">
+      <label htmlFor={inputId}>
+        {label}
+        <span aria-hidden="true"> *</span>
+      </label>
       {multiline ? (
         <textarea rows={3} className={`${control} resize-y`} {...shared} />
       ) : (
@@ -53,7 +60,7 @@ function Field({
           {error}
         </span>
       )}
-    </label>
+    </div>
   )
 }
 
@@ -73,6 +80,7 @@ export function ContactForm() {
     value: values[key],
     error: errors[key],
     errorId: errorId(key),
+    inputId: `${uid}-${key}`,
     onChange: (value: string) => set(key, value),
   })
 
@@ -92,6 +100,7 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-4">
+      <p className="text-[15px] text-fg-2">{diagnostic.requiredNote}</p>
       <Field label="Nombre" autoComplete="name" {...text('nombre')} />
       <Field label="Email" type="email" autoComplete="email" {...text('email')} />
       <Field label="Mensaje breve" multiline {...text('mensaje')} />
@@ -102,11 +111,14 @@ export function ContactForm() {
             type="checkbox"
             checked={values.privacidad}
             onChange={(e) => set('privacidad', e.target.checked)}
+            aria-required="true"
             aria-invalid={!!errors.privacidad}
             aria-describedby={errors.privacidad ? errorId('privacidad') : undefined}
-            className="mt-0.5 size-5 accent-accent"
+            className="mt-px size-6 accent-accent"
           />
-          <span>{contact.form.privacy}</span>
+          <span>
+            {contact.form.privacy} <span aria-hidden="true">*</span>
+          </span>
         </label>
         {errors.privacidad && (
           <span id={errorId('privacidad')} className="text-[15px] text-info">

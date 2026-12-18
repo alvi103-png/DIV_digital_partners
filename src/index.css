@@ -22,6 +22,7 @@
   --color-surface-solid: var(--surface-solid);
   --color-line: var(--line);
   --color-control: var(--control);
+  --color-control-border: var(--control-border);
   --color-hover: var(--hover);
   --color-band-a: var(--band-a);
   --color-band-b: var(--band-b);
@@ -55,6 +56,11 @@
     background-color: var(--surface);
     -webkit-backdrop-filter: blur(22px) saturate(180%);
     backdrop-filter: blur(22px) saturate(180%);
+  }
+
+  /* Modo de alto contraste: los degradados y brillos desaparecen, así que el cristal necesita borde real */
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
   }
 
   &::before {

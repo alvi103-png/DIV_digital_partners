@@ -2,7 +2,7 @@ import type { DiagnosticAnswers, DiagnosticErrors } from '../../lib/ui/diagnosti
 import { contact, diagnostic } from '../../data/content'
 
 const control =
-  'min-h-touch w-full rounded-control border border-line bg-control px-4 py-3 text-base text-fg aria-[invalid=true]:border-info'
+  'min-h-touch w-full rounded-control border border-control-border bg-control px-4 py-3 text-base text-fg aria-[invalid=true]:border-info'
 
 type TextKey = 'nombre' | 'email' | 'negocio' | 'telefono' | 'notas'
 
@@ -46,6 +46,7 @@ export function ContactStep({
       {fields.map((f) => {
         const error = errors[f.key]
         const shared = {
+          id: `${idPrefix}-${f.key}`,
           name: f.key,
           value: answers[f.key],
           'aria-invalid': !!error,
@@ -54,11 +55,11 @@ export function ContactStep({
           onChange: (e: { target: { value: string } }) => onText(f.key, e.target.value),
         }
         return (
-          <label key={f.key} className="grid gap-1.5 text-[15px]">
-            <span>
+          <div key={f.key} className="grid gap-1.5 text-[15px]">
+            <label htmlFor={`${idPrefix}-${f.key}`}>
               {f.label}
               {f.required && <span aria-hidden="true"> *</span>}
-            </span>
+            </label>
             {f.multiline ? (
               <textarea rows={3} className={`${control} resize-y`} {...shared} />
             ) : (
@@ -74,7 +75,7 @@ export function ContactStep({
                 {error}
               </span>
             )}
-          </label>
+          </div>
         )
       })}
       <div className="grid gap-1.5">
@@ -87,7 +88,7 @@ export function ContactStep({
             aria-required="true"
             aria-invalid={!!errors.privacidad}
             aria-describedby={errors.privacidad ? errorId('privacidad') : undefined}
-            className="mt-0.5 size-5 accent-accent"
+            className="mt-px size-6 accent-accent"
           />
           <span>
             {contact.form.privacy} <span aria-hidden="true">*</span>

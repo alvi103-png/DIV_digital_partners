@@ -108,7 +108,7 @@ export function DiagnosticWizard() {
       <div key={step} className="step-in grid gap-6">
         <div className="grid gap-3">
           {/* Anuncia el paso a quien usa lector de pantalla */}
-          <p role="status" className="text-[15px] text-fg-2">
+          <p role="status" className="text-[15px] text-fg">
             Paso {step + 1} de {TOTAL_STEPS}
           </p>
           <div

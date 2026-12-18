@@ -32,6 +32,8 @@
   --surface-solid: #2a1522;
   --line: rgb(255 255 255 / 0.16);
   --control: rgb(255 255 255 / 0.08);
+  /* Borde de campos y opciones: 3:1 como mínimo contra cualquier fondo (WCAG 1.4.11) */
+  --control-border: #8f7b89;
   --hover: rgb(255 255 255 / 0.14);
 
   --glass-border: rgb(255 255 255 / 0.42);

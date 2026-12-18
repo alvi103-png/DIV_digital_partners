@@ -4,7 +4,7 @@ export type PillVariant = 'primary' | 'secondary' | 'solid'
 type PillSize = 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-medium leading-none whitespace-nowrap cursor-pointer select-none transition active:scale-[0.97]'
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium leading-none whitespace-nowrap cursor-pointer select-none forced-colors:border transition active:scale-[0.97]'
 
 const variants: Record<PillVariant, string> = {
   primary:

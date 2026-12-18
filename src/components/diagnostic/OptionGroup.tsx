@@ -30,7 +30,7 @@ export function OptionGroup({
         {group.options.map((option) => (
           <label
             key={option.id}
-            className="flex min-h-touch cursor-pointer items-center gap-3 rounded-control border border-line bg-control px-4 py-2.5 text-[15px] transition hover:bg-hover has-[:checked]:border-accent has-[:checked]:bg-hover"
+            className="flex min-h-touch cursor-pointer items-center gap-3 rounded-control border border-control-border bg-control px-4 py-2.5 text-[15px] transition hover:bg-hover has-[:checked]:border-accent has-[:checked]:bg-hover"
           >
             <input
               type={type}
