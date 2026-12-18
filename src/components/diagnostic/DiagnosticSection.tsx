@@ -40,7 +40,7 @@ export function DiagnosticSection() {
     <section
       ref={section}
       id={sectionIds.diagnostic}
-      className="scroll-mt-28 px-4 py-16 md:py-24"
+      className="scroll-mt-28 px-4 py-12 md:py-16"
     >
       <div className="page-width relative isolate">
         {/*

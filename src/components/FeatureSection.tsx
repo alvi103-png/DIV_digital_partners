@@ -48,7 +48,7 @@ export function FeatureSection({
   return (
     <section
       id={id}
-      className={`scroll-mt-28 overflow-x-clip px-4 py-16 md:py-24 ${band ? bandClass[band] : ''}`}
+      className={`scroll-mt-28 overflow-x-clip px-4 py-12 md:py-16 ${band ? bandClass[band] : ''}`}
     >
       <Reveal className="mx-auto flex max-w-6xl flex-col items-center gap-7 text-center">
         <h2
