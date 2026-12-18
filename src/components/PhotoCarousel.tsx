@@ -3,18 +3,23 @@ import { useReducedMotion } from 'motion/react'
 export interface CarouselPhoto {
   src: string
   alt: string
+  /** Medidas reales del archivo: el navegador reserva el hueco antes de cargarla. */
+  width?: number
+  height?: number
   /** Punto de la foto que queda centrado al recortarla (CSS object-position). */
   focus?: string
 }
 
 const SECONDS_PER_PHOTO = 7
 
-function Photo({ src, alt, focus }: CarouselPhoto) {
+function Photo({ src, alt, focus, width, height }: CarouselPhoto) {
   return (
     <figure className="glass m-0 h-72 w-56 shrink-0 overflow-hidden rounded-card md:h-96 md:w-72">
       <img
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         loading="lazy"
         draggable={false}
         style={{ objectPosition: focus }}

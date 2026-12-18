@@ -6,9 +6,14 @@ import type { Messages } from './types'
 
 export const en: Messages = {
   meta: {
-    title: 'DIV · Digital Partners',
+    title: 'DIV · Digital Partners | Websites, automations and AI',
     description:
       'Websites, automations and artificial intelligence for businesses that want to grow without the hassle.',
+  },
+  notFound: {
+    title: 'We could not find this page',
+    text: 'The address does not exist or has changed.',
+    link: 'Go to the home page',
   },
   ui: {
     skipLink: 'Skip to content',

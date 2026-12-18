@@ -10,12 +10,14 @@ export interface LocaleInfo {
   code: string
   /** Dirección de la versión de la web en ese idioma. */
   path: string
+  /** Código de idioma y región para Open Graph (al compartir el enlace). */
+  ogLocale: string
 }
 
 export const localeInfo: Record<Locale, LocaleInfo> = {
-  es: { name: 'Español', code: 'ES', path: '/' },
-  en: { name: 'English', code: 'EN', path: '/en/' },
-  ca: { name: 'Català', code: 'CA', path: '/ca/' },
+  es: { name: 'Español', code: 'ES', path: '/', ogLocale: 'es_ES' },
+  en: { name: 'English', code: 'EN', path: '/en/', ogLocale: 'en_GB' },
+  ca: { name: 'Català', code: 'CA', path: '/ca/', ogLocale: 'ca_ES' },
 }
 
 /** Idioma que corresponde a una dirección (`/en/`, `/ca/…`); el resto es español. */

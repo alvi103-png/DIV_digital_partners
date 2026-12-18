@@ -6,9 +6,14 @@ import type { Messages } from './types'
 
 export const es: Messages = {
   meta: {
-    title: 'DIV · Digital Partners',
+    title: 'DIV · Digital Partners | Webs, automatizaciones e IA',
     description:
       'Páginas web, automatizaciones e inteligencia artificial para negocios que quieren crecer sin complicarse.',
+  },
+  notFound: {
+    title: 'No encontramos esta página',
+    text: 'La dirección no existe o ha cambiado.',
+    link: 'Ir al inicio',
   },
   ui: {
     skipLink: 'Saltar al contenido',

@@ -54,7 +54,8 @@ El dominio y el correo condicionan el envío del formulario: conviene empezar po
 |---|---|---|---|---|---|
 | [x] | T25 | Web en tres idiomas: `/`, `/en/` y `/ca/`, con selector de idioma y textos en `src/i18n/` | Claude Code | T22 | Las tres páginas se generan, se hidratan sin errores y no tienen fallos de axe |
 | [ ] | T26 | Revisión de los textos en inglés y catalán por una persona nativa | Ambas | T25 | Textos aprobados; los cambios se hacen en `src/i18n/en.ts` y `ca.ts` |
-| [ ] | T27 | Al publicar, definir `SITE_URL` en el build para que salgan `canonical` y `hreflang` (piden direcciones completas) | Claude Code | T20 | Cada página lista las tres versiones en su `<head>` |
+| [ ] | T27 | Al publicar, definir `SITE_URL` en el build de producción (en Cloudflare, solo en el entorno de producción). Sin ella la web sale con `noindex` | Claude Code | T20 | `view-source` de cada página muestra `canonical`, `hreflang` y ningún `noindex`; `/sitemap.xml` abre |
+| [ ] | T29 | Dar de alta la web en Google Search Console y Bing Webmaster Tools y enviar el mapa del sitio | Ambas | T27 | Las tres páginas aparecen como válidas y sin errores |
 | [ ] | T28 | Los textos legales (T18) también en inglés y catalán, revisados por la misma persona | Sin asignar | T18, T25 | El enlace de privacidad existe en los tres idiomas |
 
 ## Fase 5: publicación (finales de diciembre)

@@ -69,11 +69,11 @@ export const navLinks: NavLink[] = [
 
 /** Fotos del equipo. El texto alternativo de cada una está en `m.teamPhotoAlts`, en el mismo orden. */
 const teamPhotos: Omit<CarouselPhoto, 'alt'>[] = [
-  { src: vivianaImg, focus: '50% 30%' },
-  { src: juntasImg, focus: '50% 30%' },
-  { src: damarisImg, focus: '47% 30%' },
-  { src: buildingImg, focus: '50% 30%' },
-  { src: hackmeridianImg, focus: '50% 55%' },
+  { src: vivianaImg, width: 1000, height: 871, focus: '50% 30%' },
+  { src: juntasImg, width: 750, height: 1000, focus: '50% 30%' },
+  { src: damarisImg, width: 1000, height: 372, focus: '47% 30%' },
+  { src: buildingImg, width: 1000, height: 750, focus: '50% 30%' },
+  { src: hackmeridianImg, width: 762, height: 1000, focus: '50% 55%' },
 ]
 
 interface CardStructure {

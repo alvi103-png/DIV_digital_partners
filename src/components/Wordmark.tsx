@@ -13,6 +13,8 @@ export function Wordmark({ size = 'md' }: { size?: 'md' | 'lg' }) {
       <img
         src={logo}
         alt=""
+        width={size === 'lg' ? 243 : 210}
+        height={size === 'lg' ? 44 : 38}
         className={size === 'lg' ? 'h-11 w-auto' : 'h-[38px] w-auto'}
         draggable={false}
       />

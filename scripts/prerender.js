@@ -1,15 +1,21 @@
 // Genera el HTML de cada idioma a partir de dist/index.html:
 //   español → dist/index.html, inglés → dist/en/index.html, catalán → dist/ca/index.html
-// Cada página lleva su idioma (`lang`), su título y su descripción.
-// Si se define SITE_URL (la dirección final, p. ej. https://ejemplo.com), también
-// añade las etiquetas hreflang y canonical, que exigen direcciones completas.
+// Cada página lleva su idioma (`lang`), título, descripción y etiquetas de SEO.
+// También escribe dist/robots.txt, dist/sitemap.xml y dist/404.html.
+//
+// SITE_URL es la dirección final de la web (p. ej. https://ejemplo.com). Sin ella
+// las páginas salen con `noindex` y sin canonical, hreflang, imagen para compartir
+// ni mapa del sitio (todo eso exige direcciones completas): así una dirección de
+// pruebas no se indexa. Para publicar: SITE_URL=https://ejemplo.com npm run build
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 
 const root = new URL('../', import.meta.url)
 const marker = '<!--app-html-->'
-const siteUrl = (process.env.SITE_URL ?? '').replace(/\/+$/, '')
 
-const { render, pages } = await import(new URL('dist-ssr/entry-server.js', root).href)
+const ssr = await import(new URL('dist-ssr/entry-server.js', root).href)
+const { render, pages, notFoundTexts, headTags, notFoundHtml, robotsTxt, sitemapXml } =
+  ssr
+const siteUrl = ssr.normalizeSiteUrl(process.env.SITE_URL)
 const template = await readFile(new URL('dist/index.html', root), 'utf8')
 
 if (!template.includes(marker)) {
@@ -25,17 +31,6 @@ function replaceOnce(html, pattern, replacer) {
   return html.replace(pattern, replacer)
 }
 
-function alternates(current) {
-  if (!siteUrl) return ''
-  const link = (rel, hreflang, path) =>
-    `<link rel="${rel}"${hreflang ? ` hreflang="${hreflang}"` : ''} href="${siteUrl}${path}" />`
-  return [
-    link('canonical', '', current.path),
-    ...pages.map((p) => link('alternate', p.locale, p.path)),
-    link('alternate', 'x-default', pages[0].path),
-  ].join('\n    ')
-}
-
 for (const page of pages) {
   let html = template
   html = replaceOnce(html, /<html lang="[^"]*"/, () => `<html lang="${page.locale}"`)
@@ -49,8 +44,11 @@ for (const page of pages) {
     /(<meta\s+name="description"\s+content=")[^"]*(")/,
     (_, open, close) => `${open}${escape(page.description)}${close}`,
   )
-  const extra = alternates(page)
-  if (extra) html = replaceOnce(html, /<\/head>/, () => `  ${extra}\n  </head>`)
+  html = replaceOnce(
+    html,
+    /<\/head>/,
+    () => `  ${headTags(page, pages, siteUrl)}\n  </head>`,
+  )
   html = html.replace(marker, () => render(page.locale))
 
   const folder = page.path === '/' ? '' : page.path.replace(/^\/|\/$/g, '') + '/'
@@ -58,4 +56,17 @@ for (const page of pages) {
   await writeFile(new URL(`dist/${folder}index.html`, root), html)
   console.log(`HTML generado en dist/${folder}index.html (${page.locale})`)
 }
+
+await writeFile(new URL('dist/404.html', root), notFoundHtml(notFoundTexts))
+await writeFile(new URL('dist/robots.txt', root), robotsTxt(siteUrl))
+if (siteUrl)
+  await writeFile(new URL('dist/sitemap.xml', root), sitemapXml(pages, siteUrl))
+console.log(
+  'Generados dist/404.html, dist/robots.txt' + (siteUrl ? ' y dist/sitemap.xml' : ''),
+)
+console.log(
+  siteUrl
+    ? `SEO listo para ${siteUrl}: indexable, con canonical, hreflang y mapa del sitio.`
+    : 'AVISO: SITE_URL no está definido. Las páginas salen con noindex (solo para pruebas). Para publicar: SITE_URL=https://tu-dominio.com npm run build',
+)
 await rm(new URL('dist-ssr', root), { recursive: true, force: true })
