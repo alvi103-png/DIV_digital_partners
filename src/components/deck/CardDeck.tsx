@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { DeckCard } from '../../data/content'
 import { useDeck } from '../../hooks/useDeck'
+import { useI18n } from '../../i18n/useI18n'
 import { CARD_ASPECT, depthOf } from '../../lib/ui/deck'
 import { DeckCardView } from './DeckCardView'
 import { DeckDots } from './DeckDots'
@@ -10,6 +11,7 @@ export function CardDeck({ cards, label }: { cards: DeckCard[]; label: string })
   const count = cards.length
   const deck = useDeck(count)
   const hintId = useId()
+  const { m } = useI18n()
   const { layout, row, spread } = deck
 
   return (
@@ -17,7 +19,7 @@ export function CardDeck({ cards, label }: { cards: DeckCard[]; label: string })
       <div
         ref={deck.ref}
         role="group"
-        aria-roledescription="carrusel"
+        aria-roledescription={m.ui.carouselRole}
         aria-describedby={hintId}
         aria-label={label}
         tabIndex={0}
@@ -44,10 +46,10 @@ export function CardDeck({ cards, label }: { cards: DeckCard[]; label: string })
           />
         ))}
         <p id={hintId} className="sr-only">
-          Usa las flechas izquierda y derecha para cambiar de tarjeta.
+          {m.ui.deckHint}
         </p>
         <p className="sr-only" aria-live="polite">
-          {`Tarjeta ${deck.front + 1} de ${count}: ${cards[deck.front].title.join(' ')}`}
+          {m.ui.deckLive(deck.front + 1, count, cards[deck.front].title.join(' '))}
         </p>
       </div>
       <DeckDots

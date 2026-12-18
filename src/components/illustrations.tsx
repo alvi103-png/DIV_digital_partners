@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { useI18n } from '../i18n/useI18n'
+import type { Messages } from '../i18n/types'
 
 /*
  * Ilustraciones de las tarjetas. Todas usan el mismo lienzo (300 × 320) y los
@@ -6,7 +8,15 @@ import type { ReactNode } from 'react'
  * siguen la variante de color de cada tarjeta y escalan sin pixelarse.
  */
 
-function Scene({ label, children }: { label: string; children: ReactNode }) {
+function Scene({
+  name,
+  children,
+}: {
+  name: keyof Messages['illustrations']
+  children: ReactNode
+}) {
+  const { m } = useI18n()
+  const label = m.illustrations[name]
   return (
     <svg
       viewBox="0 0 300 320"
@@ -55,7 +65,7 @@ export function WebIllustration() {
     </g>
   )
   return (
-    <Scene label="Tres ventanas de navegador apiladas, que representan páginas web">
+    <Scene name="web">
       {win(22, 42, false)}
       {win(70, 96, false)}
       {win(102, 162, true)}
@@ -66,7 +76,7 @@ export function WebIllustration() {
 /** Formulario → lista de clientes → mensaje de WhatsApp. */
 export function AutomationIllustration() {
   return (
-    <Scene label="Un formulario que se guarda en una lista de clientes y genera un mensaje de respuesta">
+    <Scene name="automatizaciones">
       <rect x="28" y="30" width="96" height="74" rx="12" className="fill-card-fg" />
       <rect x="42" y="46" width="52" height="8" rx="4" className="fill-card-bg" />
       <rect
@@ -154,7 +164,7 @@ export function EverydayIllustration() {
     { done: false, w: 104 },
   ]
   return (
-    <Scene label="Una lista de tareas del día, con algunas ya hechas">
+    <Scene name="diaADia">
       <rect x="34" y="34" width="232" height="252" rx="20" className="fill-card-fg" />
       <rect x="58" y="58" width="84" height="14" rx="7" className="fill-card-accent" />
       {rows.map((r, i) => (
@@ -203,7 +213,7 @@ export function EverydayIllustration() {
 /** Conversación entre una persona y el asistente. */
 export function AssistantIllustration() {
   return (
-    <Scene label="Una conversación en la que un asistente responde a una pregunta de un cliente">
+    <Scene name="asistente">
       <g transform="translate(120 36)">
         <path
           d="M0 18 Q0 0 18 0 H140 Q158 0 158 18 V44 Q158 62 140 62 H132 L146 82 L112 62 H18 Q0 62 0 44 Z"
@@ -269,7 +279,7 @@ export function AssistantIllustration() {
 /** Escuchar: dos globos de diálogo. */
 export function ListenIllustration() {
   return (
-    <Scene label="Dos globos de diálogo que se responden, como una llamada para escuchar al cliente">
+    <Scene name="escuchamos">
       <g transform="translate(26 40)">
         <path
           d="M0 22 Q0 0 22 0 H138 Q160 0 160 22 V78 Q160 100 138 100 H52 L18 132 L24 100 H22 Q0 100 0 78 Z"
@@ -321,7 +331,7 @@ export function ListenIllustration() {
 /** Proponer: documento con precio y tiempos. */
 export function ProposeIllustration() {
   return (
-    <Scene label="Un documento con la solución, los tiempos y el precio, marcado como aceptado">
+    <Scene name="proponemos">
       <rect x="54" y="26" width="192" height="256" rx="18" className="fill-card-fg" />
       <rect x="82" y="56" width="96" height="14" rx="7" className="fill-card-accent" />
       <rect
@@ -392,7 +402,7 @@ export function BuildIllustration() {
     { x: 216, h: 220 },
   ]
   return (
-    <Scene label="Cuatro bloques que suben como escalones, uno por cada avance semanal">
+    <Scene name="construimos">
       {blocks.map((b, i) => (
         <g key={b.x}>
           <rect
@@ -430,7 +440,7 @@ export function BuildIllustration() {
 /** Crecer: gráfico que sube. */
 export function GrowIllustration() {
   return (
-    <Scene label="Un gráfico de línea que sube con el tiempo">
+    <Scene name="crecemos">
       <rect
         x="28"
         y="32"

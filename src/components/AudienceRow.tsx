@@ -1,8 +1,10 @@
-import { audience } from '../data/content'
+import { useI18n } from '../i18n/useI18n'
 import { Reveal } from './Reveal'
 
 /** Fila de texto plano con a quién ayuda DIV (sin logos de terceros). */
 export function AudienceRow() {
+  const { m } = useI18n()
+  const audience = m.audience
   return (
     <section aria-labelledby="audience-title" className="px-4 py-14">
       <Reveal className="page-width flex flex-col items-center gap-5 text-center">

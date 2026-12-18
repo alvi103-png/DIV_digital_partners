@@ -1,4 +1,5 @@
 import type { Group } from '../../data/diagnostic'
+import { useI18n } from '../../i18n/useI18n'
 
 interface OptionGroupProps {
   group: Group
@@ -17,6 +18,7 @@ export function OptionGroup({
   errorId,
   onChange,
 }: OptionGroupProps) {
+  const { m } = useI18n()
   const type = group.multi ? 'checkbox' : 'radio'
   const checked = (id: string) =>
     Array.isArray(value) ? value.includes(id) : value === id
@@ -24,7 +26,9 @@ export function OptionGroup({
     <fieldset className="min-w-0">
       <legend className={group.hideLegend ? 'sr-only' : 'mb-3 text-base font-medium'}>
         {group.legend}
-        {!group.required && <span className="font-normal text-fg-2"> (opcional)</span>}
+        {!group.required && (
+          <span className="font-normal text-fg-2"> {m.ui.optional}</span>
+        )}
       </legend>
       <div className="grid gap-2 sm:grid-cols-2">
         {group.options.map((option) => (

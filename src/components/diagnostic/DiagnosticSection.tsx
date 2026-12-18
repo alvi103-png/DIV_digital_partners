@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { diagnostic } from '../../data/content'
+import { sectionIds } from '../../data/content'
+import { useI18n } from '../../i18n/useI18n'
 import { PillButton } from '../PillLink'
 import { Reveal } from '../Reveal'
 import { DiagnosticWizard } from './DiagnosticWizard'
 
 /** Bloque del diagnóstico digital: invitación y, al pulsar, el cuestionario ahí mismo. */
 export function DiagnosticSection() {
+  const { diagnostic } = useI18n().m
   const [open, setOpen] = useState(false)
   return (
-    <section id={diagnostic.id} className="scroll-mt-28 px-4 py-16 md:py-24">
+    <section id={sectionIds.diagnostic} className="scroll-mt-28 px-4 py-16 md:py-24">
       <div className="page-width relative isolate">
         {/*
           Halos de color detrás del cristal. Cada uno es un círculo cuyo degradado

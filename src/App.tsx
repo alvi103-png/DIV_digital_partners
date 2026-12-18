@@ -1,4 +1,3 @@
-import { BackToTop } from './components/BackToTop'
 import { AudienceRow } from './components/AudienceRow'
 import { ContactSection } from './components/ContactSection'
 import { DiagnosticSection } from './components/diagnostic/DiagnosticSection'
@@ -10,9 +9,13 @@ import { LandingMotion } from './components/LandingMotion'
 import { NavIntentProvider } from './components/NavIntentProvider'
 import { Navbar } from './components/Navbar'
 import { SmoothScroll } from './components/SmoothScroll'
-import { features } from './data/content'
+import { buildFeatures } from './data/content'
+import { I18nProvider } from './i18n/I18nProvider'
+import { useI18n } from './i18n/useI18n'
+import type { Locale } from './i18n/locales'
 
-export default function App() {
+function Page() {
+  const { m } = useI18n()
   return (
     <LandingMotion>
       <SmoothScroll />
@@ -21,13 +24,13 @@ export default function App() {
           href="#contenido"
           className="fixed top-3 left-3 z-[60] -translate-y-20 rounded-full bg-fg px-5 py-3 text-bg focus:translate-y-0"
         >
-          Saltar al contenido
+          {m.ui.skipLink}
         </a>
         <Navbar />
         <main id="contenido" tabIndex={-1} className="outline-none">
           <Hero />
           <AudienceRow />
-          {features.map((feature) => (
+          {buildFeatures(m).map((feature) => (
             <FeatureSection key={feature.id} {...feature} />
           ))}
           <Highlight />
@@ -35,8 +38,15 @@ export default function App() {
           <ContactSection />
         </main>
         <Footer />
-        <BackToTop />
       </NavIntentProvider>
     </LandingMotion>
+  )
+}
+
+export default function App({ locale }: { locale: Locale }) {
+  return (
+    <I18nProvider locale={locale}>
+      <Page />
+    </I18nProvider>
   )
 }

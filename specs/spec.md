@@ -20,7 +20,9 @@ La web es la carta de presentación de la empresa. Debe permitir que una persona
 
 ## 3. Idioma y tono
 
-- Solo español, neutro, tratando al visitante de **tú**.
+- Tres idiomas: **español** (principal, en `/`), **inglés** (`/en/`) y **catalán** (`/ca/`). Cada uno es una página propia con su `lang`, título y descripción.
+- El español es neutro y trata al visitante de **tú**; el inglés y el catalán siguen el mismo tono cercano. Los textos en inglés y catalán los revisa una persona nativa antes de publicar.
+- El idioma no se cambia solo: la persona lo elige con el selector de la barra (o el pie).
 - Lenguaje sencillo, sin jerga técnica.
 - Mensajes centrados en el beneficio: ahorrar tiempo y simplificar el día a día.
 
@@ -225,7 +227,7 @@ Si no sale ninguno, se recomienda Páginas web.
 
 **Entra en la versión 1:** las secciones del apartado 5 (incluido el diagnóstico digital), el aviso de privacidad y la adaptación a móvil.
 
-**Queda para más adelante:** logo, precios, casos de éxito y testimonios, blog, venta o pago en línea en esta web, calendario de citas, correo y teléfono visibles, fotos de las socias y otros idiomas.
+**Queda para más adelante:** logo, precios, casos de éxito y testimonios, blog, venta o pago en línea en esta web, calendario de citas, correo y teléfono visibles, fotos de las socias y más idiomas además de español, inglés y catalán.
 
 **Fecha objetivo de publicación:** finales de diciembre de 2026.
 

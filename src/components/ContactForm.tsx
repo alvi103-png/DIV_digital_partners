@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
-import { contact, diagnostic } from '../data/content'
+import { useI18n } from '../i18n/useI18n'
 import { validateContact } from '../lib/ui/contactForm'
 import type { ContactErrors, ContactValues } from '../lib/ui/contactForm'
 import { PillButton } from './PillLink'
@@ -65,6 +65,8 @@ function Field({
 }
 
 export function ContactForm() {
+  const { m } = useI18n()
+  const contact = m.contact
   const uid = useId()
   const [values, setValues] = useState(initial)
   const [errors, setErrors] = useState<ContactErrors>({})
@@ -86,7 +88,7 @@ export function ContactForm() {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const found = validateContact(values)
+    const found = validateContact(values, contact.form.errors)
     setErrors(found)
     const first = Object.keys(found)[0]
     if (first) {
@@ -100,10 +102,15 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-4">
-      <p className="text-[15px] text-fg-2">{diagnostic.requiredNote}</p>
-      <Field label="Nombre" autoComplete="name" {...text('nombre')} />
-      <Field label="Email" type="email" autoComplete="email" {...text('email')} />
-      <Field label="Mensaje breve" multiline {...text('mensaje')} />
+      <p className="text-[15px] text-fg-2">{m.diagnostic.requiredNote}</p>
+      <Field label={contact.form.nombre} autoComplete="name" {...text('nombre')} />
+      <Field
+        label={contact.form.email}
+        type="email"
+        autoComplete="email"
+        {...text('email')}
+      />
+      <Field label={contact.form.mensaje} multiline {...text('mensaje')} />
       <div className="grid gap-1.5">
         <label className="grid grid-cols-[auto_1fr] items-start gap-3 text-[15px]">
           <input

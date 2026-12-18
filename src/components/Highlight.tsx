@@ -1,8 +1,9 @@
-import { highlight } from '../data/content'
+import { useI18n } from '../i18n/useI18n'
 import { Reveal } from './Reveal'
 
 /** Frase destacada, sin cifras. */
 export function Highlight() {
+  const { highlight } = useI18n().m
   return (
     <section className="px-4 py-20 md:py-28">
       <Reveal className="mx-auto max-w-5xl">

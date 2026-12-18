@@ -59,12 +59,24 @@ src/
   main.tsx          Arranque en el navegador
   entry-server.tsx  Generación del HTML al construir
   index.css         Estilos base
+  i18n/             Textos en español (es.ts), inglés (en.ts) y catalán (ca.ts)
+  data/content.tsx  Estructura: secciones, tarjetas, colores, fotos e ilustraciones
 scripts/
-  prerender.js      Inserta el HTML generado en dist/index.html
+  prerender.js      Genera dist/index.html, dist/en/index.html y dist/ca/index.html
 design/             Maquetas de diseño
 specs/              Qué se construye y cómo
 index.html          Plantilla de la página: título y descripción
 ```
+
+## Idiomas
+
+La web está en español (`/`), inglés (`/en/`) y catalán (`/ca/`). Cada idioma es una página propia, generada al construir.
+
+- **Cambiar un texto:** edítalo en `src/i18n/es.ts`, `en.ts` y `ca.ts`. Los tres cumplen el mismo tipo (`src/i18n/types.ts`): si falta una clave, `npm run typecheck` falla, y `npm test` comprueba que los tres tienen las mismas preguntas, opciones y tarjetas.
+- **Añadir una tarjeta o sección:** su estructura va en `src/data/content.tsx` y su texto en los tres idiomas.
+- **Añadir otro idioma:** añade su código en `src/i18n/locales.ts`, crea su archivo copiando `en.ts` y regístralo en `src/i18n/catalog.ts`.
+- **Al publicar:** construye con `SITE_URL=https://tu-dominio.com npm run build` para que cada página incluya `canonical` y `hreflang`.
+- En desarrollo, abre `http://localhost:5173/en/` o `/ca/`.
 
 ## Cómo trabajamos
 
